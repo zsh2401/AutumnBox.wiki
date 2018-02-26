@@ -22,7 +22,18 @@ public class ExsampleExtension:AutumnBoxExtension
           AutumnBox.Basic内还有大量的封装类和静态函数可供调用
           适当的组合将创造奇迹
         */
-        Rebooter.Reboot(args.Device.Serial,RebootOptions.Fastboot)
+        Rebooter.Reboot(args.Device.Serial,RebootOptions.Fastboot);
+        /*这个静态函数将可以在AutumnBox主界面显示一个MessageBox
+          另外,还有一些与ADB操作无关的函数被封装在了
+         AutumnBox.OpenFramework.Open.V1.OpenApi中,这些我们以后再说
+        */
+        AutumnBox.OpenFramework.Open.V1.OpenApi.Gui.ShowMessageBox("Hello","Hello AutumnBox");
     }
 }
 ```
+# 生成
+当你点击生成后,将会在生成目录产生大量的文件
+但当你只需要将其中的核心dll文件即可
+# 进阶
+我相信,现在
+
