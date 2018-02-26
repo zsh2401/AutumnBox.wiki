@@ -11,4 +11,4 @@
 4. 重新启动AutumnBox,大功告成,享受这个模块带来的爽快感吧!
 ![](http://atmb.top/images/helpimg/extension/ok.png)
 ## 想要开发AutumnBox拓展模块?
-[AutumnBox开发文档](http://www,baidu.com)
+[AutumnBox开发文档](https://github.com/zsh2401/AutumnBox/wiki/zh_CN_AutumnBox%E5%BC%80%E5%8F%91%E6%96%87%E6%A1%A3)
