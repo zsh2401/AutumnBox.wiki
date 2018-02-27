@@ -75,5 +75,17 @@ void OnDestory()
 你必须在这个方法内释放模块调用的所有资源
 */
 ```
+# 进阶
+到这里,你一定已经了解了AutumnBoxExtension的工作机制了
+但在AutumnBox.OpenFramework中,只是定义了一些与拓展模块以及界面有关的API
+想要进行基于ADB的高端操作,你需要使用AutumnBox.Baic中的封装类与函数
+让我们开始学习使用AutumnBox.Basic吧
+## AutumnBox.Basic入门-一切都要指定设备   
+AutumnBox从一开始就加入了多设备支持,所有与设备相关的功能类或函数,都要指定设备(序号)     
+而在AutumnBox.Basic中,设备序号被封装成了一个类: AutumnBox.Basic.Device.DeviceSerial   
+这个序号类是通过adb devices命令得到的字符串转化而成的,但你无需关心如何获取DeviceSerial对象
+```
+public override void OnStartCommand(StartArgs args){
 
-
+}
+```
