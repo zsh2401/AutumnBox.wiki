@@ -3,7 +3,7 @@
 1. 下载SDK
 2. 新建项目,并引用SDK中的所有dll
 3. 在项目中创建一个public类,并且继承自AutumnBox.OpenFramework.Extension.AutumnBoxExtension类
-4. 开始编写
+4. 开始编写代码
 ```C#
 public class ExsampleExtension:AutumnBoxExtension
 {
@@ -21,6 +21,7 @@ public class ExsampleExtension:AutumnBoxExtension
 ```
 5. 生成模块,当你点击生成后,将会在生成目录产生大量的文件,但当你只需要发布其中的模块dll文件即可
 # 基础 
+[示例模块代码](https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.TestMod/Xiaomi6RecoveryFlasher.cs)   
 现在的你,已经可以编写一个重启手机的拓展模块了!
 但你一定想让你的拓展模块能做更多事情吧?
 那就让我们进入本章的学习吧!
