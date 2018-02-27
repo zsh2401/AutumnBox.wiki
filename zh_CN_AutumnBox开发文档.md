@@ -82,10 +82,17 @@ void OnDestory()
 让我们开始学习使用AutumnBox.Basic吧
 ## AutumnBox.Basic入门-一切都要指定设备   
 AutumnBox从一开始就加入了多设备支持,所有与设备相关的功能类或函数,都要指定设备(序号)     
-而在AutumnBox.Basic中,设备序号被封装成了一个类: AutumnBox.Basic.Device.DeviceSerial   
-这个序号类是通过adb devices命令得到的字符串转化而成的,但你无需关心如何获取DeviceSerial对象
-```
+而在AutumnBox.Basic中,设备序号被封装成了一个类: `AutumnBox.Basic.Device.DeviceSerial`   
+这个序号类是通过adb devices命令得到的字符串转化而成的,但**你无需关心如何获取DeviceSerial对象**
+```C#
 public override void OnStartCommand(StartArgs args){
-
+    //args.Device.Serial便是指定的设备序列号
+    //PS: args.Device.State 是指定设备的当前状态
+    Rebooter.Reboot(args.Device.Serial,RebootOptions.Fastboot);
 }
+```
+## AutumnBox.Basic入门-执行ADB命令
+万物基于ADB(滑稽)
+让我们通过使用CommandExecuter类来了解如何执行ADB命令并且窥探AutumnBox.Basic的使用门道吧!
+```
 ```
