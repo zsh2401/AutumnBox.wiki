@@ -5,10 +5,25 @@
    <a href="#a1_0">1.0 超快速入门</a> 
 ## <a href="#a2">2、基础</a> 
    <a href="#a2_0">2.0 所有模块的父类AutumnBoxExtension</a> 
+***
+# <a id="a0" name="a0" />前言
+阅读本文档并开发AutumnBox拓展,你需要的前置知识(**门槛**)
+* 熟练的C#开发能力(如果你是C#新手,也不要放弃,在探索中不断前进更能让你变得强大)
+* 了解如何使用ADB([adb中文说明书](https://github.com/mzlogin/awesome-adb))
+
+当你将本篇文档完全阅读并学习后,你将可以获得的**知识点**:
+* 如何制作一个AutumnBox拓展
+* 了解使用AutumnBox.Basic命名空间的门道
+<br>
+是的,本篇文章只能带你进行简单的入门,因为最好的文档是代码注释   
+你可以通过VS的对象浏览器来阅读sdk中所带dll的代码注释,也可以直接github阅读源代码,但**不要惊慌**,所有的代码注释都是**中文**的,而代码思路也很**简洁**,我相信你是可以自学成才的
+<br>
+另外,你可以加入AutumnBox开发QQ群153424015其它开发者交流心得
+
 
 ***
-# <a id="a0" name="a0_0" />入门
-## <a id="a0_0" name="a0_0" />超快速入门
+# <a id="a1" name="a1" />入门
+## <a id="a1_0" name="a1_0" />超快速入门
 1. 下载SDK
 2. 新建项目,并引用SDK中的所有dll
 3. 在项目中创建一个public类,并且继承自AutumnBox.OpenFramework.Extension.AutumnBoxExtension类
@@ -129,3 +144,5 @@ var command = Command.MakeForAdb(serial,"reboot");
 CommandExecuter executer = new CommandExecuter();
 //然后通过都满满的
 ```
+
+***
