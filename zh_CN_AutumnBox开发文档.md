@@ -1,7 +1,14 @@
 # 未编辑完成
 # 目录
-## <a href="#a1">超快速入门
-# <a id="a1" name="a1" />超快速入门
+## <a href="#a0">0、前言</a>
+## <a href="#a1">1、入门</a> 
+   <a href="#a1_0">1.0 超快速入门</a> 
+## <a href="#a2">2、基础</a> 
+   <a href="#a2_0">2.0 所有模块的父类AutumnBoxExtension</a> 
+
+***
+# <a id="a0" name="a0_0" />入门
+## <a id="a0_0" name="a0_0" />超快速入门
 1. 下载SDK
 2. 新建项目,并引用SDK中的所有dll
 3. 在项目中创建一个public类,并且继承自AutumnBox.OpenFramework.Extension.AutumnBoxExtension类
@@ -23,12 +30,11 @@ public class ExsampleExtension:AutumnBoxExtension
 ```
 5. 生成模块,当你点击生成后,将会在生成目录产生大量的文件,但当你只需要发布其中的模块dll文件即可
 ***
-# 基础 
-[示例模块代码](https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.TestMod/Xiaomi6RecoveryFlasher.cs)   
+# <a id="a2" name="a2" />基础 
 现在的你,已经可以编写一个重启手机的拓展模块了!
 但你一定想让你的拓展模块能做更多事情吧?
 那就让我们进入本章的学习吧!
-## 所有模块的父类AutumnBoxExtension
+## <a id="a2" name="a2_0" />所有模块的父类AutumnBoxExtension
 * #### 重写模块属性,声明模块信息
 ```C#
 public override string Auth=>"zsh2401";//模块开发者
