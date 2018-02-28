@@ -14,39 +14,39 @@
 当你将本篇文档完全阅读并学习后,你将可以获得的**知识点**:
 * 如何制作一个AutumnBox拓展
 * 了解使用AutumnBox.Basic命名空间的门道
-<br>
-是的,本篇文章只能带你进行简单的入门,因为最好的文档是代码注释   
-你可以通过VS的对象浏览器来阅读sdk中所带dll的代码注释,也可以直接github阅读源代码,但**不要惊慌**,所有的代码注释都是**中文**的,而代码思路也很**简洁**,我相信你是可以自学成才的
-<br>
-另外,你可以加入AutumnBox开发QQ群153424015其它开发者交流心得
 
-
+是的,本篇文章只能带你进行简单的入门,因为**最好的文档是代码注释以及代码**,在入门后你可以通过VS的对象浏览器来阅读sdk中所带dll的代码注释,也可以直接github阅读源代码,但**不要惊慌**,所有的代码注释都是**中文**的,而代码思路也很**简洁**,我相信你的能力   
+<br/>
+另外,你可以加入AutumnBox开发QQ群**153424015**其它开发者交流心得
 ***
 # <a id="a1" name="a1" />入门
 ## <a id="a1_0" name="a1_0" />超快速入门
-1. 下载SDK
+1. [下载SDK](http://atmb.top/download/sdk/sdkv7zip)
 2. 新建项目,并引用SDK中的所有dll
 3. 在项目中创建一个public类,并且继承自AutumnBox.OpenFramework.Extension.AutumnBoxExtension类
 4. 开始编写代码
 ```C#
 public class ExsampleExtension:AutumnBoxExtension
 {
-    public override string Name=>"示例模块";
-    public override string Desc=>"说明:此模块将重启你的手机到Fastboot模式";
+    public override string Name=>"示例模块";//模块名
+    public override string Description=>"Hello AutumnBox";//模块说明
+    //指定设备状态,以下代码的含义是即便没有连接设备,此模块也可运行
+    public override DeviceState RequiredDeviceState=>DeviceState.None;
     /*
-      OnStartCommand()必须被强制要求覆写,当用户点击 运行此模块按钮时此方法将被调用
+      OnStartCommand()是抽象方法,当用户点击 运行此模块按钮时此方法将被调用
       所有操作必须在这个函数内完成,一旦函数结束将会被视为执行完成
     */
     public override void OnStartCommand(StartArgs args){
-        //调用这个方法将重启手机到Fastboot状态
-        Rebooter.Reboot(args.Device.Serial,RebootOptions.Fastboot);
+        //调用GUI显示一个信息窗,标题为模块名,内容为Hello world!
+        OpenApi.Gui.ShowMessageBox(Name,"Hello world!");
     }
 }
 ```
-5. 生成模块,当你点击生成后,将会在生成目录产生大量的文件,但当你只需要发布其中的模块dll文件即可
+5. 生成模块 当你点击生成后,将会在生成目录产生大量的文件,但当你只需要发布其中的主dll文件即可
+6. 安装你刚编写的拓展,运行一下试试吧!
 ***
-# <a id="a2" name="a2" />基础 
-现在的你,已经可以编写一个重启手机的拓展模块了!
+# <a id="a2" name="a2" />基础
+现在的你,已经成功的在AutumnBox拓展内调用Api并显示了一句Hello world!
 但你一定想让你的拓展模块能做更多事情吧?
 那就让我们进入本章的学习吧!
 ## <a id="a2" name="a2_0" />所有模块的父类AutumnBoxExtension
