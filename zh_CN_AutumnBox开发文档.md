@@ -1,5 +1,7 @@
 # 未编辑完成
-# 超快速入门
+# 目录
+## <a href="#a1">超快速入门
+# <a id="a1" name="a1" />超快速入门
 1. 下载SDK
 2. 新建项目,并引用SDK中的所有dll
 3. 在项目中创建一个public类,并且继承自AutumnBox.OpenFramework.Extension.AutumnBoxExtension类
@@ -20,6 +22,7 @@ public class ExsampleExtension:AutumnBoxExtension
 }
 ```
 5. 生成模块,当你点击生成后,将会在生成目录产生大量的文件,但当你只需要发布其中的模块dll文件即可
+***
 # 基础 
 [示例模块代码](https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.TestMod/Xiaomi6RecoveryFlasher.cs)   
 现在的你,已经可以编写一个重启手机的拓展模块了!
@@ -75,6 +78,7 @@ void OnDestory()
 你必须在这个方法内释放模块调用的所有资源
 */
 ```
+***
 # 进阶
 到这里,你一定已经了解了AutumnBoxExtension的工作机制了
 但在AutumnBox.OpenFramework中,只是定义了一些与拓展模块以及界面有关的API
@@ -83,16 +87,39 @@ void OnDestory()
 ## AutumnBox.Basic入门-一切都要指定设备   
 AutumnBox从一开始就加入了多设备支持,所有与设备相关的功能类或函数,都要指定设备(序号)     
 而在AutumnBox.Basic中,设备序号被封装成了一个类: `AutumnBox.Basic.Device.DeviceSerial`   
-这个序号类是通过adb devices命令得到的字符串转化而成的,但**你无需关心如何获取DeviceSerial对象**
+这个序号类是通过adb devices命令得到的字符串转化而成的   
+不过,**你无需关心如何构建DeviceSerial对象**,在OnStartCommand()方法的args参数中就有指定设备信息
 ```C#
 public override void OnStartCommand(StartArgs args){
-    //args.Device.Serial便是指定的设备序列号
-    //PS: args.Device.State 是指定设备的当前状态
+    /*args.Device是AutumnBox.Basic.Device.DeviceBasicInfo类,
+    其中包含了设备序号和设备当前状态
+    args.Device.Serial 指定设备的序号
+    args.Device.State 指定设备的当前状态*/
     Rebooter.Reboot(args.Device.Serial,RebootOptions.Fastboot);
 }
 ```
 ## AutumnBox.Basic入门-执行ADB命令
-万物基于ADB(滑稽)
-让我们通过使用CommandExecuter类来了解如何执行ADB命令并且窥探AutumnBox.Basic的使用门道吧!
+注意:如果你不知道什么是ADB,或对ADB不了解,请先阅读[awesome-adb](https://github.com/mzlogin/awesome-adb)
+AutumnBox的一切功能都是基于ADB的,想要开发出有用的拓展,务必要了解如何在AutumnBox.Basic中操作ADB
+让我们通过使用`AutumnBox.Basic.Executer.CommandExecuter`类来了解如何执行ADB命令并且窥探AutumnBox.Basic的使用门道吧!
+### AutumnBox.Basic.Executer.Command类
+在AutumnBox.Basic.Executer命名空间中,我对与ADB的命令执行相关的功能进行了良好的面向对象封装
+而`AutumnBox.Basic.Executer.Command`作为其中之一,抽象了"命令"这个概念   
+如果你已经对adb命令有所了解,重启设备的命令如下
+现在我们这里有一条命令   
+> adb -s af0fe186 reboot
+-s af0fe186是指定一台序号为af0fe186的设备,而reboot则是重启命令   
+这段命令的完整含义是将af0fe186进行重启操作
+如何将上面这条命令转换成`AutumnBox.Basic.Executer.Command`呢?   
+很简单,只需要调用Command类的静态方法即可
+```C#
+//serial是设备序列号
+var command = Command.MakeForAdb(serial,"reboot");
 ```
+另外,你还可以通过Command.
+###
+```C#
+//首先我们需要构建一个CommandExecuter实例
+CommandExecuter executer = new CommandExecuter();
+//然后通过都满满的
 ```
