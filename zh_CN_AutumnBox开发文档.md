@@ -113,12 +113,39 @@ void OnDestory(DestoryArgs args);
 ```
 ***
 # <a id="a3" name="a3" />3、基础-了解AutumnBox.OpenFramework
-到这里,你一定已经了解了AutumnBoxExtension的工作机制了
-但在AutumnBox.OpenFramework中,只是定义了一些与拓展模块以及界面有关的API
+到这里,你一定已经了解了AutumnBoxExtension的工作机制了   
+接下来让我们了解AutumnBox.OpenFramework命名空间中的API用法
 ##  <a id="a3_1" name="a3_1" />3.1 界面API
-待编辑
+```C#
+//显示一个信息窗,将会阻塞至用户点下确认按钮
+OpenApi.Gui.ShowMessageBox("标题","内容);
+```
+```C#
+//显示一个选择窗口,将会阻塞至用户完成操作
+OpenApi.Gui.ShowChoiceBox("标题","内容","左按钮文字(默认取消)","右按钮文字(默认确定)");
+```
+```C#
+/*显示一个加载窗口
+参数是一个"有完成事件并且可由外部停止的"任何实例
+当这个实例完成时,加载窗也会消失
+*/
+OpenApi.Gui.ShowLoadingWindow(ICompletable completable);
+```
+```C#
+/*获取主程序的Dispatcher对象*/
+var dispatcher = OpenApi.Gui.Dispatcher;
+dispatcher.invoke(()=>{
+   new Window1.ShowDialog();
+})
+```
+```C#
+//获取主程序的界面语言代码(例如zh-CN,en-US)
+string code = OpenApi.Gui.CurrentLanguageCode;
+```
 ##  <a id="a3_2" name="a3_2" />3.2 LOG Api
-待编辑
+目前提供了两种方法:
+- 使用拓展模块的保护方法`Log("Hello world");`
+- 使用OpenApi`OpenApi.Log.Log("标签","内容");`
 ***
 # <a id="a4" name="a4" />4、进阶-使用AutumnBox.Basic
 想要进行基于ADB的高端操作,你需要使用AutumnBox.Baic中的封装类与函数
