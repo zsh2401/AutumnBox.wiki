@@ -20,7 +20,7 @@
  <a href="#a5_3">5.3 编写自己的功能流程</a>   
 ## <a href="#a6">6、其它
 ***
-# <a id="a0" name="a0" />前言
+# <a id="a0" name="a0" />0、前言
 阅读本文档并开发AutumnBox拓展,你需要的前置知识(**门槛**)
 * 熟练的C#开发能力(如果你是C#新手,也不要放弃,在探索中不断前进更能让你变得强大)
 * 了解如何使用ADB([adb中文说明书](https://github.com/mzlogin/awesome-adb))
@@ -33,7 +33,7 @@
 <br/>
 另外,你可以加入**AutumnBox开发者交流群[15342401]**
 ***
-# <a id="a1" name="a1" />入门-Hello AutumnBox!
+# <a id="a1" name="a1" />1、入门-Hello AutumnBox!
 1. [下载SDK(暂未发布)](http://atmb.top/download/sdk/sdkv7zip)
 2. 新建项目(C#.net类库),并引用SDK中的所有dll
 3. 在项目中创建一个public类,并且继承自AutumnBoxExtension类
@@ -58,12 +58,11 @@ public class ExampleExtension:AutumnBoxExtension
 5. 生成模块 当你点击生成后,将会在生成目录产生大量的文件,但当你只需要发布其中的主dll文件即可
 6. 安装你刚编写的拓展,运行一下试试吧!
 ***
-# <a id="a2" name="a2" />基础
+# <a id="a2" name="a2" />2、基础-所有模块的父类AutumnBoxExtension
 现在的你,已经成功的在AutumnBox拓展内调用Api并显示了一句Hello world!   
 但你一定想让你的拓展模块能做更多事情吧?   
 那就让我们进入本章的学习吧!    
-## <a id="a2" name="a2_0" />2.0 所有模块的父类AutumnBoxExtension
-* #### 重写模块属性,声明模块信息
+## <a id="a2_1" name="a2_1" />2.1 重写属性,声明信息
 ```C#
 public override string Auth=>"zsh2401";//模块开发者
 public override string Description=>"这里是说明";//模块说明
@@ -73,7 +72,7 @@ public override Version Version=>new Version("1.0.0.0");//模块版本
 下面这行代码说明了当前模块可以在设备开机或设备处于Recovery模式时使用*/
 public override DeviceState RequiredDeviceState=>DeviceState.Poweron | DeviceState.Recovery;
 ```
-* #### 重写模块方法,实现模块逻辑
+##  <a id="a2_2" name="a2_2" />2.2 重写方法,完善逻辑
 当模块处于不同状态时,不同的函数将会被调用.
 而开发者可以通过重写拓展模块的虚方法来进行一些自定义操作
 接下来我们介绍一下拓展模块中的虚方法
@@ -113,12 +112,18 @@ void OnFinish(FinishArgs args);
 void OnDestory(DestoryArgs args);
 ```
 ***
-# 进阶
+# <a id="a3" name="a3" />3、基础-了解AutumnBox.OpenFramework
 到这里,你一定已经了解了AutumnBoxExtension的工作机制了
 但在AutumnBox.OpenFramework中,只是定义了一些与拓展模块以及界面有关的API
+##  <a id="a3_1" name="a3_1" />3.1 界面API
+待编辑
+##  <a id="a3_2" name="a3_2" />3.2 LOG Api
+待编辑
+***
+# <a id="a4" name="a4" />4、进阶-使用AutumnBox.Basic
 想要进行基于ADB的高端操作,你需要使用AutumnBox.Baic中的封装类与函数
 让我们开始学习使用AutumnBox.Basic吧
-## AutumnBox.Basic入门-一切都要指定设备   
+##  <a id="a4_1" name="a4_1" />4.1 一切都需要指定设备
 AutumnBox从一开始就加入了多设备支持,所有与设备相关的功能类或函数,都要指定设备(序号)     
 而在AutumnBox.Basic中,设备序号被封装成了一个类: `AutumnBox.Basic.Device.DeviceSerial`   
 这个序号类是通过adb devices命令得到的字符串转化而成的   
@@ -132,30 +137,21 @@ public override void OnStartCommand(StartArgs args){
     Rebooter.Reboot(args.Device.Serial,RebootOptions.Fastboot);
 }
 ```
-## AutumnBox.Basic入门-执行ADB命令
-注意:如果你不知道什么是ADB,或对ADB不了解,请先阅读[awesome-adb](https://github.com/mzlogin/awesome-adb)
-AutumnBox的一切功能都是基于ADB的,想要开发出有用的拓展,务必要了解如何在AutumnBox.Basic中操作ADB
-让我们通过使用`AutumnBox.Basic.Executer.CommandExecuter`类来了解如何执行ADB命令并且窥探AutumnBox.Basic的使用门道吧!
-### AutumnBox.Basic.Executer.Command类
-在AutumnBox.Basic.Executer命名空间中,我对与ADB的命令执行相关的功能进行了良好的面向对象封装
-而`AutumnBox.Basic.Executer.Command`作为其中之一,抽象了"命令"这个概念   
-如果你已经对adb命令有所了解,重启设备的命令如下
-现在我们这里有一条命令   
-> adb -s af0fe186 reboot
--s af0fe186是指定一台序号为af0fe186的设备,而reboot则是重启命令   
-这段命令的完整含义是将af0fe186进行重启操作
-如何将上面这条命令转换成`AutumnBox.Basic.Executer.Command`呢?   
-很简单,只需要调用Command类的静态方法即可
-```C#
-//serial是设备序列号
-var command = Command.MakeForAdb(serial,"reboot");
-```
-另外,你还可以通过Command.
-###
-```C#
-//首先我们需要构建一个CommandExecuter实例
-CommandExecuter executer = new CommandExecuter();
-//然后通过都满满的
-```
-
+##  <a id="a4_2" name="a4_3" />4.2 调用静态方法
+待编辑
+##  <a id="a4_3" name="a4_3" />4.3 调用封装类,执行ADB命令
+待编辑
+##  <a id="a4_4" name="a4_4" />4.4 获取设备信息
+待编辑
+##  <a id="a4_5" name="a4_5" />4.5 更多的探索
+待编辑
 ***
+# <a id="a5" name="a5" />5、完美的封装-使用FunctionFlow-功能流程
+## <a id="a5_1" name="a5_1" />5.1 功能流程的基本思路</a>   
+ 待编辑
+## <a id="a5_2" name="a5_2" />5.2 使用AutumnBox封装的标准功能流程</a>   
+待编辑
+## <a id="a5_3" name="a5_3" />5.3 编写自己的功能流程</a>   
+待编辑
+# <a id="a6" name="a6" />6、其它
+待编辑
