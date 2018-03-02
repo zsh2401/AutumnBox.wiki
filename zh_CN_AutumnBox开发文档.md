@@ -1,10 +1,24 @@
 # 未编辑完成
 # 目录
 ## <a href="#a0">0、前言</a>
-## <a href="#a1">1、入门</a> 
-   <a href="#a1_0">1.0 超快速入门</a> 
-## <a href="#a2">2、基础</a> 
-   <a href="#a2_0">2.0 所有模块的父类AutumnBoxExtension</a> 
+## <a href="#a1">1、入门-Hello AutumnBox!</a> 
+## <a href="#a2">2、基础-所有模块的父类AutumnBoxExtension</a> 
+   <a href="#a2_1">2.1 重写属性,声明信息</a> 
+   <a href="#a2_2">2.2 重写方法,完善逻辑</a> 
+## <a href="#a3">3、基础-了解AutumnBox.OpenFramework</a>
+   <a href="#a3_1">3.1 界面API</a> 
+   <a href="#a3_2">3.2 LOG Api</a> 
+## <a href="#a4">4、进阶-使用AutumnBox.Basic</a> 
+   <a href="#a4_1">4.1 一切都需要指定设备</a> 
+   <a href="#a4_2">4.2 调用静态方法</a>
+   <a href="#a4_3">4.3 调用封装类,执行ADB命令</a>
+   <a href="#a4_4">4.4 获取设备信息</a>
+   <a href="#a4_5">4.6 更多的探索</a>
+ ## <a href="#a5">5、完美的封装-使用FunctionFlow-功能流程
+ <a href="#a5_1">5.1 功能流程的基本思路</a>
+ <a href="#a5_2">5.2 使用AutumnBox封装的标准功能流程</a>
+ <a href="#a5_3">5.3 编写自己的功能流程</a>
+## <a href="#a6">6、其它
 ***
 # <a id="a0" name="a0" />前言
 阅读本文档并开发AutumnBox拓展,你需要的前置知识(**门槛**)
@@ -15,22 +29,21 @@
 * 如何制作一个AutumnBox拓展
 * 了解使用`AutumnBox.Basic`的门道
 
-是的,本篇文章只能带你进行简单的入门,因为**最好的文档是代码注释以及代码**,在入门后你可以通过VS的对象浏览器来阅读sdk中所带dll的代码注释,也可以直接github阅读源代码,但**不要惊慌**,所有的代码注释都是**中文**的,而代码思路也很**简洁**,我相信你的能力   
+是的,本篇文章只能带你进行简单的入门,因为**最好的文档是代码注释以及代码**,在入门后你可以通过VS的对象浏览器来阅读sdk中所带dll的代码注释,也可以直接github阅读源代码,但**不要惊慌**,所有的代码注释都是**中文**的,而代码思路也很**简洁**,我相信你的能力!   
 <br/>
-另外,你可以加入**AutumnBox开发者交流群[153424015]**其它开发者交流心得
+另外,你可以加入**AutumnBox开发者交流群[15342401]**
 ***
-# <a id="a1" name="a1" />入门
-## <a id="a1_0" name="a1_0" />超快速入门
-1. [下载SDK](http://atmb.top/download/sdk/sdkv7zip)
-2. 新建项目,并引用SDK中的所有dll
-3. 在项目中创建一个public类,并且继承自AutumnBox.OpenFramework.Extension.AutumnBoxExtension类
+# <a id="a1" name="a1" />入门-Hello AutumnBox!
+1. [下载SDK(暂未发布)](http://atmb.top/download/sdk/sdkv7zip)
+2. 新建项目(C#.net类库),并引用SDK中的所有dll
+3. 在项目中创建一个public类,并且继承自AutumnBoxExtension类
 4. 开始编写代码
 ```C#
-public class ExsampleExtension:AutumnBoxExtension
+public class ExampleExtension:AutumnBoxExtension
 {
     public override string Name=>"示例模块";//模块名
     public override string Description=>"Hello AutumnBox";//模块说明
-    //指定设备状态,以下代码的含义是即便没有连接设备,此模块也可运行
+    //运行此模块所需的设备状态,以下代码的含义是即便没有连接设备,此模块也可运行
     public override DeviceState RequiredDeviceState=>DeviceState.None;
     /*
       OnStartCommand()是抽象方法,当用户点击 运行此模块按钮时此方法将被调用
@@ -46,10 +59,10 @@ public class ExsampleExtension:AutumnBoxExtension
 6. 安装你刚编写的拓展,运行一下试试吧!
 ***
 # <a id="a2" name="a2" />基础
-现在的你,已经成功的在AutumnBox拓展内调用Api并显示了一句Hello world!
-但你一定想让你的拓展模块能做更多事情吧?
-那就让我们进入本章的学习吧!
-## <a id="a2" name="a2_0" />所有模块的父类AutumnBoxExtension
+现在的你,已经成功的在AutumnBox拓展内调用Api并显示了一句Hello world!   
+但你一定想让你的拓展模块能做更多事情吧?   
+那就让我们进入本章的学习吧!    
+## <a id="a2" name="a2_0" />2.0 所有模块的父类AutumnBoxExtension
 * #### 重写模块属性,声明模块信息
 ```C#
 public override string Auth=>"zsh2401";//模块开发者
@@ -65,39 +78,39 @@ public override DeviceState RequiredDeviceState=>DeviceState.Poweron | DeviceSta
 而开发者可以通过重写拓展模块的虚方法来进行一些自定义操作
 接下来我们介绍一下拓展模块中的虚方法
 ```C#
-bool InitAndCheck(InitArgs args)
 /*
 这个方法将在AutumnBox启动时时调用.
 如果该函数返回false或抛出异常,那么模块管理器将会认为此模块不可用,而用户将看不到这个拓展模块
 */
+bool InitAndCheck(InitArgs args);
 ``` 
 ```C#
-void OnStartCommand(StartArgs args)
 /*
 当用户点击运行此模块按钮时,将调用此函数,请在此函数内完成一切你要做的操作.
 当此函数结束,AutumnBox将会认模块的为此次执行完成.
 但如果你所做的事实际上并未完成,将可能导致模块甚至是AutumnBox主程序崩溃
 */
+void OnStartCommand(StartArgs args);
 ```   
 ```C#
-bool OnStopCommand()
 /*
 当用户主动停止当前模块时调用,你必须在其中停止所有OnStartCommand()中进行的操作,
 但如果你没有办法停止,请返回false
 */
+bool OnStopCommand(StopArgs args);
 ``` 
 ```C#
-void OnFinish()
 /*
 当OnStartCommand()执行完成时调用
 */  
+void OnFinish(FinishArgs args);
 ```   
 ```C#
-void OnDestory()
 /*
 当模块管理器销毁此模块时发生,通常是用户关闭AutumnBox时才会发生
 你必须在这个方法内释放模块调用的所有资源
 */
+void OnDestory(DestoryArgs args);
 ```
 ***
 # 进阶
