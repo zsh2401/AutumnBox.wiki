@@ -8,12 +8,16 @@
 ## <a href="#a3">3、基础-了解AutumnBox.OpenFramework</a>
    <a href="#a3_1">3.1 界面API</a>   
    <a href="#a3_2">3.2 LOG Api</a>   
-## <a href="#a4">4、进阶-使用AutumnBox.Basic</a> 
-   <a href="#a4_1">4.1 一切都需要指定设备</a>   
-   <a href="#a4_2">4.2 调用静态方法</a>   
-   <a href="#a4_3">4.3 调用封装类,执行ADB命令</a>   
-   <a href="#a4_4">4.4 获取设备信息</a>   
-   <a href="#a4_5">4.6 更多的探索</a>   
+## <a href="#a4">4、进阶-使用AutumnBox.Basic</a>   
+   <a href="#a4_1">4.1 DeviceSerial</a>    
+   <a href="#a4_2">4.2 DeviceState</a>    
+   <a href="#a4_3">4.3 DeviceBasicInfo</a>    
+   <a href="#a4_4">4.4 一切都需要指定设备</a>    
+   <a href="#a4_5">4.5 命令对象</a>   
+   <a href="#a4_6">4.6 调用静态方法</a>    
+   <a href="#a4_7">4.7 调用封装类,执行ADB命令</a>   
+   <a href="#a4_8">4.8 获取设备信息</a>   
+   <a href="#a4_9">4.9 更多的探索</a>   
  ## <a href="#a5">5、完美的封装-使用FunctionFlow-功能流程
  <a href="#a5_1">5.1 功能流程的基本思路</a>   
  <a href="#a5_2">5.2 使用AutumnBox封装的标准功能流程</a>   
@@ -151,29 +155,26 @@ OpenApi.Log.Warn(Context context,string message,Exception e);
 ```
 ***
 # <a id="a4" name="a4" />4、进阶-使用AutumnBox.Basic
+_AutumnBox.Basic是对ADB工具箱进行的C#封装,实现方法请自行阅读源代码  _
 想要进行基于ADB的高端操作,你需要使用AutumnBox.Baic中的封装类与函数
 让我们开始学习使用AutumnBox.Basic吧
-##  <a id="a4_1" name="a4_1" />4.1 一切都需要指定设备
-AutumnBox从一开始就加入了多设备支持,所有与设备相关的功能类或函数,都要指定设备(序号)     
-而在AutumnBox.Basic中,设备序号被封装成了一个类: `AutumnBox.Basic.Device.DeviceSerial`   
-这个序号类是通过adb devices命令得到的字符串转化而成的   
-不过,**你无需关心如何构建DeviceSerial对象**,在OnStartCommand()方法的args参数中就有指定设备信息
-```C#
-public override void OnStartCommand(StartArgs args){
-    /*args.Device是AutumnBox.Basic.Device.DeviceBasicInfo类,
-    其中包含了设备序号和设备当前状态
-    args.Device.Serial 指定设备的序号
-    args.Device.State 指定设备的当前状态*/
-    Rebooter.Reboot(args.Device.Serial,RebootOptions.Fastboot);
-}
-```
-##  <a id="a4_2" name="a4_3" />4.2 调用静态方法
+###  <a id="a4_1" name="a4_1" />4.1 DeviceSerial
 待编辑
-##  <a id="a4_3" name="a4_3" />4.3 调用封装类,执行ADB命令
+###  <a id="a4_2" name="a4_2" />4.2 DeviceState
 待编辑
-##  <a id="a4_4" name="a4_4" />4.4 获取设备信息
+###  <a id="a4_3" name="a4_3" />4.3 DeviceBasicInfo
 待编辑
-##  <a id="a4_5" name="a4_5" />4.5 更多的探索
+###  <a id="a4_4" name="a4_4" />4.4 指定设备
+待编辑
+##  <a id="a4_5" name="a4_5" />4.5 命令对象
+待编辑
+##  <a id="a4_6" name="a4_6" />4.6 调用静态方法
+待编辑
+##  <a id="a4_7" name="a4_7" />4.7 调用封装类,执行ADB命令
+待编辑
+##  <a id="a4_8" name="a4_8" />4.8 获取设备信息
+待编辑
+##  <a id="a4_9" name="a4_9" />4.9 更多的探索
 待编辑
 ***
 # <a id="a5" name="a5" />5、完美的封装-使用FunctionFlow-功能流程
