@@ -145,7 +145,10 @@ string code = OpenApi.Gui.CurrentLanguageCode;
 ##  <a id="a3_2" name="a3_2" />3.2 LOG Api
 目前提供了两种方法:
 - 使用拓展模块的保护方法`Log("Hello world");`
-- 使用OpenApi`OpenApi.Log.Log("标签","内容");`
+- 使用OpenApi```C#
+OpenApi.Log.Info(Context context,string message);
+OpenApi.Log.Warn(Context context,string message,Exception e);
+```
 ***
 # <a id="a4" name="a4" />4、进阶-使用AutumnBox.Basic
 想要进行基于ADB的高端操作,你需要使用AutumnBox.Baic中的封装类与函数
