@@ -180,15 +180,16 @@ List of devices attached
 ```   
 而AutumnBox.Basic中,会将每条已连接设备的信息解析为`DeviceBasicInfo`对象
 
-| 属性       |类型 | 用途                                               |
-|---------------------|----------------------------------------------------|
-| Serial     |   `DeviceSerialNumber`          | 设备序列号(也可能是IP之类的) |
-| State      |    `DeviceState`       | 设备当前状态                 |
+| 属性       | 类型                    | 用途                      |   
+|------------|------------------------|---------------------------|   
+| Serial     |   `DeviceSerialNumber` | 设备序列号(也可能是IP之类的)|   
+| State      |    `DeviceState`       | 设备当前状态               |   
 
-* 另外你无需关心如何获取`DeviceBasicInfo`对象
+* 你无需关心如何获取`DeviceBasicInfo`对象
 
 ```C#
-public override void OnStartCommand(StartArgs args){
+public override void OnStartCommand(StartArgs args)
+{
     //你可以在args对象中获取目标设备的信息
     DeviceBasicInfo deviceInfo = args.Device;
 }
