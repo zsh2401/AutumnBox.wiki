@@ -149,22 +149,23 @@ string code = OpenApi.Gui.CurrentLanguageCode;
 ##  <a id="a3_2" name="a3_2" />3.2 LOG Api
 目前提供了两种方法:
 - 使用拓展模块的保护方法`Log("Hello world");`
-- 使用OpenApi```C#
+- 使用OpenApi
+```C#
 OpenApi.Log.Info(Context context,string message);
 OpenApi.Log.Warn(Context context,string message,Exception e);
 ```
 ***
 # <a id="a4" name="a4" />4、进阶-使用AutumnBox.Basic
-_AutumnBox.Basic是对ADB工具箱进行的C#封装,实现方法请自行阅读源代码  _
+_AutumnBox.Basic是对ADB工具箱进行的C#封装,实现方法请自行阅读源代码_   
 想要进行基于ADB的高端操作,你需要使用AutumnBox.Baic中的封装类与函数
 让我们开始学习使用AutumnBox.Basic吧
-###  <a id="a4_1" name="a4_1" />4.1 DeviceSerial
+##  <a id="a4_1" name="a4_1" />4.1 DeviceSerial
 待编辑
-###  <a id="a4_2" name="a4_2" />4.2 DeviceState
+##  <a id="a4_2" name="a4_2" />4.2 DeviceState
 待编辑
-###  <a id="a4_3" name="a4_3" />4.3 DeviceBasicInfo
+##  <a id="a4_3" name="a4_3" />4.3 DeviceBasicInfo
 待编辑
-###  <a id="a4_4" name="a4_4" />4.4 一切都要指定设备
+##  <a id="a4_4" name="a4_4" />4.4 一切都要指定设备
 待编辑
 ##  <a id="a4_5" name="a4_5" />4.5 命令对象
 待编辑
@@ -179,7 +180,7 @@ _AutumnBox.Basic是对ADB工具箱进行的C#封装,实现方法请自行阅读�
 ***
 # <a id="a5" name="a5" />5、完美的封装-使用FunctionFlow-功能流程
 ## <a id="a5_1" name="a5_1" />5.1 功能流程的基本思路</a>   
- 待编辑
+待编辑
 ## <a id="a5_2" name="a5_2" />5.2 使用AutumnBox封装的标准功能流程</a>   
 待编辑
 ## <a id="a5_3" name="a5_3" />5.3 编写自己的功能流程</a>   
