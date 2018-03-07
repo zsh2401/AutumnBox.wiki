@@ -24,7 +24,7 @@
  <a href="#a5_3">5.3 编写自己的功能流程</a>   
 ## <a href="#a6">6、其它
 ***
-# <a id="a0" name="a0" />0、前言
+# 0、前言
 阅读本文档并开发AutumnBox拓展,你需要的前置知识(**门槛**)
 * 熟练的C#开发能力(如果你是C#新手,也不要放弃,在探索中不断前进更能让你变得强大)
 * 了解如何使用ADB([adb中文说明书](https://github.com/mzlogin/awesome-adb))
@@ -159,16 +159,63 @@ OpenApi.Log.Warn(Context context,string message,Exception e);
 _AutumnBox.Basic是对ADB工具箱进行的C#封装,实现方法请自行阅读源代码_   
 想要进行基于ADB的高端操作,你需要使用AutumnBox.Baic中的封装类与函数
 让我们开始学习使用AutumnBox.Basic吧
-##  <a id="a4_1" name="a4_1" />4.1 DeviceSerial
-待编辑
+## <a id="a4_1" name="a4_1" />4.1 DeviceSerialNumber
+`AutumnBox.Basic.Device.DeviceSerialNumber`是对设备序列号的面向对象封装
+在ADB调试时,任何设备都有SerialNumber(SN),这个SN可以用来在执行ADB命令时指定具体设备   
+在AutumnBox.Basic中的用途也是这个   
 ##  <a id="a4_2" name="a4_2" />4.2 DeviceState
-待编辑
+`AutumnBox.Basic.Device.DeviceState`是一个描述设备状态的枚举
+- DeviceState.Poweron代表设备开机状态   
+- DeviceState.Recovery代表设备处于恢复模式
+- 更多枚举请自行在VS内按F12跳转到定义
+
 ##  <a id="a4_3" name="a4_3" />4.3 DeviceBasicInfo
-待编辑
+众所周知,adb devices命令将会输出已连接的设备
+
+输出示例:   
+```sh
+List of devices attached
+0xfeaac recovery
+192.168.0.5:5555 device
+```   
+而AutumnBox.Basic中,会将每条已连接设备的信息解析为`DeviceBasicInfo`对象
+
+| 属性       |类型 | 用途                                               |
+|---------------------|----------------------------------------------------|
+| Serial     |   `DeviceSerialNumber`          | 设备序列号(也可能是IP之类的) |
+| State      |    `DeviceState`       | 设备当前状态                 |
+
+* 另外你无需关心如何获取`DeviceBasicInfo`对象
+
+```C#
+public override void OnStartCommand(StartArgs args){
+    //你可以在args对象中获取目标设备的信息
+    DeviceBasicInfo deviceInfo = args.Device;
+}
+```
+
 ##  <a id="a4_4" name="a4_4" />4.4 一切都要指定设备
-待编辑
+须知: [adb中文说明书-为adb命令指定目标设备](https://github.com/mzlogin/awesome-adb#%E4%B8%BA%E5%91%BD%E4%BB%A4%E6%8C%87%E5%AE%9A%E7%9B%AE%E6%A0%87%E8%AE%BE%E5%A4%87)
+在AutumnBox.Basic设计之初就考虑到了多设备连接的需求,因此在做大部分操作时都需要指定具体的设备
+```C#
+//将指定设备重启到fastboot模式
+Rebooter.Reboot(deviceSN,RebootOptions.Fastbot);
+   
+//获取设备Product信息
+var buildGetter = new DeviceBuildPropGetter(deviceSN);
+string product = buildGetter.GetProduct();
+Console.WriteLine(product);//MI 6
+```
 ##  <a id="a4_5" name="a4_5" />4.5 命令对象
-待编辑
+`AutumnBox.Basic.Executer.Command`是对命令的封装   
+
+用法示例:  
+将`adb -s 0fx0fecc reboot`命令转化为Command对象   
+```C#
+var cmd = Command.MakeForAdb(deviceSerialNumber,"reboot");
+```
+更多用法,请自行在VS内按F12前往代码定义查看注释
+
 ##  <a id="a4_6" name="a4_6" />4.6 调用静态方法
 待编辑
 ##  <a id="a4_7" name="a4_7" />4.7 调用封装类,执行ADB命令
