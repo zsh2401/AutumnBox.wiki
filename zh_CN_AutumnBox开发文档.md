@@ -164,7 +164,7 @@ _AutumnBox.Basic是对ADB工具箱进行的C#封装,实现方法请自行阅读�
 待编辑
 ###  <a id="a4_3" name="a4_3" />4.3 DeviceBasicInfo
 待编辑
-###  <a id="a4_4" name="a4_4" />4.4 指定设备
+###  <a id="a4_4" name="a4_4" />4.4 一切都要指定设备
 待编辑
 ##  <a id="a4_5" name="a4_5" />4.5 命令对象
 待编辑
