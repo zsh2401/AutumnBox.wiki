@@ -247,10 +247,10 @@ Install successful!
 ##  <a id="a4_8" name="a4_8" />4.8 获取设备信息
 我封装了一些对象用于获取设备信息，但是可能不够，到时就看你自己实现了   
 
-示例： 获取安卓版本
-在安卓中，安卓版本等信息存储在/system/build.prop中   
-而你可以使用`DeviceBuildPropGetter`对象来进行获取
+示例： 获取安卓版本   
 ```C#
+/*在安卓中，安卓版本等信息存储在/system/build.prop中   
+  而你可以使用DeviceBuildPropGetter对象来进行获取*/
 var getter = new BuildPropGetter(deviceSN);
 Version version = getter.GetAndroidVersion();
 Log(version.ToString());//8.0.0
