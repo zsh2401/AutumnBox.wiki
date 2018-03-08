@@ -185,7 +185,7 @@ List of devices attached
 | Serial     |   `DeviceSerialNumber` | 设备序列号(也可能是IP之类的)|   
 | State      |    `DeviceState`       | 设备当前状态               |   
 
-* 你无需关心如何获取`DeviceBasicInfo`对象
+* 你无需关心如何获取`DeviceBasicInfo`结构体对象
 
 ```C#
 public override void OnStartCommand(StartArgs args)
@@ -218,9 +218,15 @@ var cmd = Command.MakeForAdb(deviceSerialNumber,"reboot");
 更多用法,请自行在VS内按F12前往代码定义查看注释
 
 ##  <a id="a4_6" name="a4_6" />4.6 调用静态方法
-待编辑
+```C#
+//检测包名为com.miui.fm的应用是否已安装
+//一切都要指定设备
+PackageManager.IsInstall(deviceSN,"com.miui.fm");
+```
 ##  <a id="a4_7" name="a4_7" />4.7 调用封装类,执行ADB命令
-待编辑
+现在，我们要执行一条命令:`adb install xxx.apk`   
+* xxx
+* xxx
 ##  <a id="a4_8" name="a4_8" />4.8 获取设备信息
 待编辑
 ##  <a id="a4_9" name="a4_9" />4.9 更多的探索
