@@ -196,7 +196,7 @@ public override void OnStartCommand(StartArgs args)
 ```
 
 ##  <a id="a4_4" name="a4_4" />4.4 一切都要指定设备
-须知: [adb中文说明书-为adb命令指定目标设备](https://github.com/mzlogin/awesome-adb#%E4%B8%BA%E5%91%BD%E4%BB%A4%E6%8C%87%E5%AE%9A%E7%9B%AE%E6%A0%87%E8%AE%BE%E5%A4%87)
+须知: [adb中文说明书-为adb命令指定目标设备](https://github.com/mzlogin/awesome-adb#%E4%B8%BA%E5%91%BD%E4%BB%A4%E6%8C%87%E5%AE%9A%E7%9B%AE%E6%A0%87%E8%AE%BE%E5%A4%87)   
 在AutumnBox.Basic设计之初就考虑到了多设备连接的需求,因此在做大部分操作时都需要指定具体的设备
 ```C#
 //将指定设备重启到fastboot模式
@@ -224,13 +224,44 @@ var cmd = Command.MakeForAdb(deviceSerialNumber,"reboot");
 PackageManager.IsInstall(deviceSN,"com.miui.fm");
 ```
 ##  <a id="a4_7" name="a4_7" />4.7 调用封装类,执行ADB命令
-现在，我们要执行一条命令:`adb install xxx.apk`   
-* xxx
-* xxx
+现在，我们要执行一条命令:`adb -s 某个设备的SN install xxx.apk`   
+1. 构建一个Command对象
+```C#
+var command = Command.MakeForAdb(deviceSN,"install xxx.apk");
+```
+2. 构建一个命令执行器对象
+```C#
+var executer = new CommandExecuter();
+```
+3. 执行命令并获取完整输出以及返回值
+```C#
+var output = executer.Execute(command);
+```
+4. 打印返回值
+```C#
+Console.WriteLine(output.ToString());
+/*
+Install successful!
+*/
+```
 ##  <a id="a4_8" name="a4_8" />4.8 获取设备信息
-待编辑
+我封装了一些对象用于获取设备信息，但是可能不够，到时就看你自己实现了   
+
+示例： 获取安卓版本
+在安卓中，安卓版本等信息存储在/system/build.prop中   
+而你可以使用`DeviceBuildPropGetter`对象来进行获取
+```C#
+var getter = new BuildPropGetter(deviceSN);
+Version version = getter.GetAndroidVersion();
+Log(version.ToString());//8.0.0
+```
 ##  <a id="a4_9" name="a4_9" />4.9 更多的探索
-待编辑
+读到这里，你是否已经了解了AutumnBox.Basic的使用门道了呢？   
+记住：
+* 任何于设备相关的操作都需要指定设备
+* AutumnBox.Basic中有大量基于ADB实现的类和方法可供调用
+* 想要玩的更好，一定要去阅读AutumnBox.Basic的注释或源代码，相信我，不难！
+
 ***
 # <a id="a5" name="a5" />5、完美的封装-使用FunctionFlow-功能流程
 ## <a id="a5_1" name="a5_1" />5.1 功能流程的基本思路</a>   
