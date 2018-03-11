@@ -1,19 +1,30 @@
-# 捐赠AutumnBox
-作为一个免费的软件,您的捐赠将会是对开发者最大的肯定与支持   
-如果您喜欢这个软件并且手头宽裕,请捐赠我!你将会被记录在捐赠感谢表上!
+# 捐赠的意义
+AutumnBox是一个完全开源免费的自由软件,兴趣是我开发这个软件的最初动力   
+许多人使用并称赞了AutumnBox,说真的,我很开心(*^▽^*)   
+<br/>
+但......一个项目纯粹靠兴趣来维持,真能活得长久吗?   
+<br/>
+无数的软件因为难以盈利而倒下或成为流氓被人唾弃   
+<br/>
+我希望大家能够一起守护AutumnBox的纯洁与美好....
 
+# 捐赠方式
+如果您进行了捐赠,您的名字将会被记录在捐赠名单
 <div>
  <img style="float:left" width=40% src="https://raw.githubusercontent.com/zsh2401/AutumnBox/master/AutumnBox.GUI/Resources/Images/alipay.jpg" />
 
  <img style="float:right" width=40% src="https://raw.githubusercontent.com/zsh2401/AutumnBox/master/AutumnBox.GUI/Resources/Images/wechatpay.png" />
 <div/>
 
-# 感谢以下人员对AutumnBox进行的捐赠  
+# 捐赠感谢名单  
 如有遗漏,请联系zsh2401@163.com
 
-| 名称          | 金额        |
-| --------     | :----:      |
-| 滥情空心      |   50¥       |
-| yume         |   10¥       |
-| 佚名         |   2.33¥      |
-| 佚名         |   0.01¥      |
+| 名称      |日期    | 金额        |
+| --------  | :----:  | :----:      |
+| 滥情空心   | 1/20/2018   |   50¥       |
+| yume       | 1/19/2018  |   10¥       
+| *贺云       | 2/26/2018  |   5¥       ||
+| 佚名       |  2/25/2018|   2.33¥      |
+| *毅       | 3/2/2018  |   2.10¥       ||
+| 佚名       |  1/8/2018|   0.01¥      |
+
