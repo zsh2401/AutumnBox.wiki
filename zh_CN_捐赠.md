@@ -1,6 +1,6 @@
 # 捐赠AutumnBox
-作为一个免费的软件,您的捐赠是唯一能够实际鼓励开发者的动力,如果您资金充裕或喜欢这个软件,希望您可以捐赠!
-
+作为一个免费的软件,您的捐赠将会是对开发者最大的肯定与支持   
+如果您喜欢这个软件并且手头宽裕,请捐赠我!你将会被记录在捐赠感谢表上!
 
 <div>
  <img style="float:left" width=40% src="https://raw.githubusercontent.com/zsh2401/AutumnBox/master/AutumnBox.GUI/Resources/Images/alipay.jpg" />
