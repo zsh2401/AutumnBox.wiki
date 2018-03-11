@@ -3,9 +3,9 @@
 
 
 <div>
- <img style="float:left" width=30% src="https://raw.githubusercontent.com/zsh2401/AutumnBox/master/AutumnBox.GUI/Resources/Images/alipay.jpg" />
+ <img style="float:left" width=40% src="https://raw.githubusercontent.com/zsh2401/AutumnBox/master/AutumnBox.GUI/Resources/Images/alipay.jpg" />
 
- <img style="float:right" width=30% src="https://raw.githubusercontent.com/zsh2401/AutumnBox/master/AutumnBox.GUI/Resources/Images/wechatpay.png" />
+ <img style="float:right" width=40% src="https://raw.githubusercontent.com/zsh2401/AutumnBox/master/AutumnBox.GUI/Resources/Images/wechatpay.png" />
 <div/>
 
 # 感谢以下人员对AutumnBox进行的捐赠  
