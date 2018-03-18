@@ -6,8 +6,9 @@
    <a href="#a2_1">2.1 重写属性,声明信息</a>   
    <a href="#a2_2">2.2 重写方法,完善逻辑</a>    
 ## <a href="#a3">3、基础-了解AutumnBox.OpenFramework</a>
-   <a href="#a3_1">3.1 界面API</a>   
-   <a href="#a3_2">3.2 LOG Api</a>   
+   <a href="#a3_1">3.1 Context</a> 
+   <a href="#a3_2">3.2 界面API</a>   
+   <a href="#a3_3">3.3 LOG Api</a>   
 ## <a href="#a4">4、进阶-使用AutumnBox.Basic</a>   
    <a href="#a4_1">4.1 DeviceSerial</a>    
    <a href="#a4_2">4.2 DeviceState</a>    
@@ -55,7 +56,7 @@ public class ExampleExtension:AutumnBoxExtension
     */
     public override void OnStartCommand(StartArgs args){
         //调用GUI显示一个信息窗,标题为模块名,内容为Hello world!
-        OpenApi.Gui.ShowMessageBox(Name,"Hello world!");
+        OpenApi.Gui.ShowMessageBox(this,Name,"Hello world!");
     }
 }
 ```
@@ -118,41 +119,57 @@ void OnDestory(DestoryArgs args);
 ***
 # <a id="a3" name="a3" />3、基础-了解AutumnBox.OpenFramework
 到这里,你一定已经了解了AutumnBoxExtension的工作机制了   
-接下来让我们了解AutumnBox.OpenFramework命名空间中的API用法
-##  <a id="a3_1" name="a3_1" />3.1 界面API
+接下来让我们了解AutumnBox.OpenFramework中的API用法
+注意:所有开放API都在AutumnBox.Openframework.Open中,请勿使用任何在其它命名空间中的方法与类!!
+##  <a id="a3_1" name="a3_1" />3.1 Context
+`AutumnBox.OpenFramework.Context`是上下文对象,在使用AutumnBox.Framework中的API时,Context是非常重要的,他的主要作用在于表明调用者身份!   
+另外,**拓展模块的父类也是Context**,因此你在使用Api时,传this进去就行
+##  <a id="a3_2" name="a3_2" />3.2 界面API
 ```C#
 //显示一个信息窗,将会阻塞至用户点下确认按钮
-OpenApi.Gui.ShowMessageBox("标题","内容);
+OpenApi.Gui.ShowMessageBox(this,"标题","内容);
 ```
 ```C#
 //显示一个选择窗口,将会阻塞至用户完成操作
-OpenApi.Gui.ShowChoiceBox("标题","内容","左按钮文字(默认取消)","右按钮文字(默认确定)");
+OpenApi.Gui.ShowChoiceBox(this,"标题","内容","左按钮文字(默认取消)","右按钮文字(默认确定)");
 ```
 ```C#
 /*显示一个加载窗口
 参数是一个"有完成事件并且可由外部停止的"任何实例
 当这个实例完成时,加载窗也会消失
 */
-OpenApi.Gui.ShowLoadingWindow(ICompletable completable);
+OpenApi.Gui.ShowLoadingWindow(this,ICompletable completable);
 ```
 ```C#
-/*获取主程序的Dispatcher对象*/
-var dispatcher = OpenApi.Gui.Dispatcher;
-dispatcher.invoke(()=>{
-   new Window1.ShowDialog();
-})
+/*显示一个加载窗口
+参数是一个"有完成事件并且可由外部停止的"任何实例
+当这个实例完成时,加载窗也会消失
+*/
+OpenApi.Gui.ShowLoadingWindow(this,ICompletable completable);
 ```
 ```C#
-//获取主程序的界面语言代码(例如zh-CN,en-US)
+/*在GUI主线程运行一段代码*/
+OpenApi.Gui.RunOnUIThread(this,()=>{new Window().ShowDialog()});
+```
+```C#
+/*获取AutumnBox的主窗口对象*/
+OpenApi.Gui.GetMainWindow(this);
+```
+```C#
+/*获取AutumnBox.GUI中的资源,具体的key请自行阅读源代码*/
+OpenApi.Gui.GetPublicResource(this,"msgKey");
+```
+```C#
+/*获取AutumnBox.GUI的当前语言代码,如zh-CN*/
 string code = OpenApi.Gui.CurrentLanguageCode;
 ```
-##  <a id="a3_2" name="a3_2" />3.2 LOG Api
+##  <a id="a3_3" name="a3_3" />3.3 LOG Api
 目前提供了两种方法:
 - 使用拓展模块的保护方法`Log("Hello world");`
 - 使用OpenApi
 ```C#
-OpenApi.Log.Info(Context context,string message);
-OpenApi.Log.Warn(Context context,string message,Exception e);
+OpenApi.Log.Info(this,string message);
+OpenApi.Log.Warn(this,string message,Exception e);
 ```
 ***
 # <a id="a4" name="a4" />4、进阶-使用AutumnBox.Basic
