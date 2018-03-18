@@ -38,7 +38,7 @@
 另外,你可以加入**AutumnBox开发者交流群[153424015]**
 ***
 # <a id="a1" name="a1" />1、入门-Hello AutumnBox!
-1. [下载SDK(暂未发布)](http://atmb.top/download/sdk/sdkv7zip)
+1. [下载SDK](https://pan.baidu.com/s/1nf1xsYVppD7q26QLzyhx8A)
 2. 新建项目(C#.net类库),并引用SDK中的所有dll
 3. 在项目中创建一个public类,并且继承自AutumnBoxExtension类
 4. 开始编写代码
