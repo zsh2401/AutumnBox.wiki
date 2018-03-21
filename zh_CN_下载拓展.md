@@ -6,5 +6,5 @@
 
 | 开发者     | 名称 | 说明    |  下载地址  |
 | --------   |-----:| -----:   | :----: |
-| zsh2401    | 一键刷入小米6REC| 这个拓展可以一键刷入小米6REC      |   [其实是百度](http://www.baidu.com)    |
+| zsh2401    | 一键刷入小米6REC| 这个拓展可以一键刷入小米6 TWRP REC      |   [下载](https://autumnbox-1252709330.cos.ap-beijing.myqcloud.com/extensions/Zsh2401.Xiaomi6RecFlasher.dll)    |
 | zsh2401| 一键安装小米ADB驱动   | 听说你连不上手机? |  [下载](https://autumnbox-1252709330.cos.ap-beijing.myqcloud.com/extensions/%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85%E5%B0%8F%E7%B1%B3%E6%89%8B%E6%9C%BA%E9%A9%B1%E5%8A%A8.dll)    |
