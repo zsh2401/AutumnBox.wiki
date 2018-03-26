@@ -9,3 +9,4 @@
 | --------   |-----:| -----:   | :----: |
 | zsh2401    | 一键刷入小米6REC| 这个拓展可以一键刷入小米6 TWRP REC      |   [下载](https://autumnbox-1252709330.cos.ap-beijing.myqcloud.com/extensions/Zsh2401.Xiaomi6RecFlasher.dll)    |
 | zsh2401| 一键安装小米ADB驱动0.0.5   | 听说你连不上手机? |  [下载](https://autumnbox-1252709330.cos.ap-beijing.myqcloud.com/extensions/Zsh2401.XiaomiDriverInstaller.dll)    |
+| MonoLogueChi  | 一键刷入Magisk  | 可以直接下载并刷入Magisk框架 | [下载](https://box.xxwhite.com/AutumnBox/AutoMagisk.dll)  |
