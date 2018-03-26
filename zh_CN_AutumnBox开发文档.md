@@ -107,7 +107,7 @@ bool OnStopCommand(StopArgs args);
 /*
 当OnStartCommand()执行完成时调用
 */  
-void OnFinish(FinishArgs args);
+void OnFinished();
 ```   
 ```C#
 /*
