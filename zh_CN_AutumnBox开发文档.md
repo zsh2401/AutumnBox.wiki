@@ -121,7 +121,9 @@ void OnDestory(DestoryArgs args);
 # <a id="a3" name="a3" />3、基础-了解AutumnBox.OpenFramework
 到这里,你一定已经了解了AutumnBoxExtension的工作机制了   
 接下来让我们了解AutumnBox.OpenFramework中的API用法
-注意:所有开放API都在AutumnBox.Openframework.Open中,请勿使用任何在其它命名空间中的方法与类!!
+注意:
+* 所有开放API都在AutumnBox.Openframework.Open中,请勿使用任何在其它命名空间中的方法与类!!
+* AutumnBox.OpenFramework中不包含任何与ADB有关的封装方法与类
 ##  <a id="a3_1" name="a3_1" />3.1 Context
 `AutumnBox.OpenFramework.Context`是上下文对象,在使用AutumnBox.Framework中的API时,Context是非常重要的,他的主要作用在于表明调用者身份!   
 另外,**拓展模块的父类也是Context**,因此你在使用Api时,传this进去就行
@@ -157,7 +159,7 @@ OpenApi.Gui.GetPublicResource(this,"msgKey");
 /*获取AutumnBox.GUI的当前语言代码,如zh-CN*/
 string code = OpenApi.Gui.CurrentLanguageCode;
 ```
-##  <a id="a3_3" name="a3_3" />3.3 LOG Api
+##  <a id="a3_3" name="a3_3" />3.3 日志API
 目前提供了两种方法:
 - 使用拓展模块的保护方法`Log("Hello world");`
 - 使用OpenApi
@@ -165,7 +167,7 @@ string code = OpenApi.Gui.CurrentLanguageCode;
 OpenApi.Log.Info(this,string message);
 OpenApi.Log.Warn(this,string message,Exception e);
 ```
-##  <a id="a3_4" name="a3_4" />3.4 临时目录 Api
+##  <a id="a3_4" name="a3_4" />3.4 临时目录API
 在许多应用场景下,可能需要临时目录才存取临时文件
 为了清洁与统一,建议开发者使用Space api来进行临时目录管理
 ```C#
