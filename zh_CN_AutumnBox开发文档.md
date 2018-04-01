@@ -8,7 +8,8 @@
 ## <a href="#a3">3、基础-了解AutumnBox.OpenFramework</a>
    <a href="#a3_1">3.1 Context</a>    
    <a href="#a3_2">3.2 界面API</a>   
-   <a href="#a3_3">3.3 LOG Api</a>   
+   <a href="#a3_3">3.3 日志API</a>   
+   <a href="#a3_4">3.4 临时目录API</a>   
 ## <a href="#a4">4、进阶-使用AutumnBox.Basic</a>   
    <a href="#a4_1">4.1 DeviceSerial</a>    
    <a href="#a4_2">4.2 DeviceState</a>    
@@ -141,13 +142,6 @@ OpenApi.Gui.ShowChoiceBox(this,"标题","内容","左按钮文字(默认取消)"
 OpenApi.Gui.ShowLoadingWindow(this,ICompletable completable);
 ```
 ```C#
-/*显示一个加载窗口
-参数是一个"有完成事件并且可由外部停止的"任何实例
-当这个实例完成时,加载窗也会消失
-*/
-OpenApi.Gui.ShowLoadingWindow(this,ICompletable completable);
-```
-```C#
 /*在GUI主线程运行一段代码*/
 OpenApi.Gui.RunOnUIThread(this,()=>{new Window().ShowDialog()});
 ```
@@ -170,6 +164,27 @@ string code = OpenApi.Gui.CurrentLanguageCode;
 ```C#
 OpenApi.Log.Info(this,string message);
 OpenApi.Log.Warn(this,string message,Exception e);
+```
+##  <a id="a3_4" name="a3_4" />3.4 临时目录 Api
+在许多应用场景下,可能需要临时目录才存取临时文件
+为了清洁与统一,建议开发者使用Space api来进行临时目录管理
+```C#
+/*由AutumnBox根据传入的上下文(Context)
+*分配一个临时目录并返回其路径
+*/
+var path = Space.GetTempDir(context);
+```   
+```C#
+/*清空上下文对应的临时目录*/
+Space.CleanTempDir(context);
+```
+* AutumnBox不会对临时目录进行任何干涉,如果必要,请自行在合适的地方调用Space.CleanTempDir();
+例如:
+```C#
+public override void OnDestory(DestoryArgs args)
+{
+    Space.CleanTempDir(this);
+}
 ```
 ***
 # <a id="a4" name="a4" />4、进阶-使用AutumnBox.Basic
