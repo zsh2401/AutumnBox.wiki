@@ -4,7 +4,7 @@
 <br>
 如果您是拓展开发者,可以自行编辑此页面加入您的拓展的信息与下载方式!   
 <br>
-
+注:最新AutumnBox中的SDK版本为4
 | 开发者     | 名称 | 说明    |  最低SDK版本 | 下载地址  | 
 | --------   |-----:| -----:   | :----: | :----: |
 | zsh2401    | 一键刷入小米6REC| 这个拓展可以一键刷入小米6 TWRP REC      |  3 | [下载](https://autumnbox-1252709330.cos.ap-beijing.myqcloud.com/extensions/Zsh2401.Xiaomi6RecFlasher.dll)    |
