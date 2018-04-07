@@ -10,6 +10,7 @@
    <a href="#a3_2">3.2 界面API</a>   
    <a href="#a3_3">3.3 日志API</a>   
    <a href="#a3_4">3.4 临时目录API</a>   
+   <a href="#a3_5">3.5 兼容性API</a>   
 ## <a href="#a4">4、进阶-使用AutumnBox.Basic</a>   
    <a href="#a4_1">4.1 DeviceSerial</a>    
    <a href="#a4_2">4.2 DeviceState</a>    
@@ -180,7 +181,7 @@ var path = Space.GetTempDir(context);
 /*清空上下文对应的临时目录*/
 Space.CleanTempDir(context);
 ```
-* AutumnBox不会对临时目录进行任何干涉,如果必要,请自行在合适的地方调用Space.CleanTempDir();
+AutumnBox不会主动清理临时目录,因此请在必要时自行执行清理操作
 例如:
 ```C#
 public override void OnDestory(DestoryArgs args)
@@ -188,6 +189,49 @@ public override void OnDestory(DestoryArgs args)
     Space.CleanTempDir(this);
 }
 ```
+##  <a id="a3_5" name="a3_5" />3.5 兼容性API
+某一天,小红基于SDKV5开发了一个拓展模块.为了便捷,其中用到了SDKV5才有的新API,小红编译并发布了这个拓展模块
+后来,小明使用着基于SDKV4版本的秋之盒下载了这个模块,他点击了运行,哦,不!这个模块报错了!日志显示模块抛出了MissingMethodException
+毕竟SDKV4中并没有SDKV5的特性...   
+怎么办呢?
+在安卓中,我们可以通过以下方式解决
+```Java
+//如果当前运行时SDK版本为安卓4.4及以上
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+//Do something
+}  
+```
+但经过我的测试,C#中似乎无法使用这样的代码   
+假设Fuck.Test()是SDKV5中加入的函数,开发者使用,编译并进行了发布
+```C#
+public void Fuck(){
+   Console.WriteLine("Fuck");
+   if(BuildInfo.SDK_VERSION >5)
+    {
+        Fuck.Test();
+    }
+}
+
+```
+但如果用户的秋之盒版本仅支持SDKV4,那么整个函数都无法运行   
+因为.NET似乎会在执行前检测方法的字节码内是否有不存在的函数,如果有则抛出MissingMethodException,而不会像安卓中那样,如果不执行该行代码就不会抛出异常   
+所以当上述代码被调用时,会直接抛出异常,也就是说,连```Console.WriteLine("Fuck");```也不会被执行,这将导致严重的兼容性问题
+为此,我加入了新的API(此API仅在SDKV6有)
+```C#
+public override void OnStartCommand(StartArgs args){
+    Log("Ok");
+    if(Comp.SdkVersion >= 5)
+    {
+       Comp.RunMaybeMissingMethod(()=>
+       {
+           Test.Fuck();
+       })
+    }
+    Log("Fuck");
+}
+```
+当以上代码在SDKV5及以上版本中执行时,将会调用Test.Fuck()   
+在SDKV5以下版本时也不会抛出异常,但不可能调用Test.Fuck()  
 ***
 # <a id="a4" name="a4" />4、进阶-使用AutumnBox.Basic
 _AutumnBox.Basic是对ADB工具箱进行的C#封装,实现方法请自行阅读源代码_   
