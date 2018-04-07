@@ -8,7 +8,7 @@
 
 | 开发者     | 名称 | 说明    |  最低SDK版本 | 下载地址  | 
 | --------   |-----:| -----:   | :----: | :----: |
-| zsh2401    | 一键刷入小米6REC| 这个拓展可以一键刷入小米6 TWRP REC      |  3 | [下载](https://autumnbox-1252709330.cos.ap-beijing.myqcloud.com/extensions/Zsh2401.Xiaomi6RecFlasher.dll)    |
-| zsh2401| 一键安装小米ADB驱动0.0.5   | 听说你连不上手机? | 3 | [下载](https://autumnbox-1252709330.cos.ap-beijing.myqcloud.com/extensions/Zsh2401.XiaomiDriverInstaller.dll)    |
-| MonoLogueChi  | 一键刷入Magisk  | 可以直接下载并刷入Magisk框架 |3 | [下载](https://box.xxwhite.com/AutumnBox/AutoMagisk.dll)  |
-| MonoLogueChi  | [一键去除Wi-Fi叹号和叉号](https://github.com/MonoLogueChi/autumnbox-tag-captiveportal) | 可以一键去除Wi-Fi叉号和叹号，版本0.0.01  | 3 |[下载](https://box.xxwhite.com/AutumnBox/CaptivePortal.dll)  |
+| zsh2401    | 一键刷入小米6REC| 这个拓展可以一键刷入小米6 TWRP REC      |  4 | [下载](https://autumnbox-1252709330.cos.ap-beijing.myqcloud.com/extensions/Zsh2401.Xiaomi6RecFlasher.dll)    |
+| zsh2401| 一键安装小米ADB驱动0.0.5   | 听说你连不上手机? | 4 | [下载](https://autumnbox-1252709330.cos.ap-beijing.myqcloud.com/extensions/Zsh2401.XiaomiDriverInstaller.dll)    |
+| MonoLogueChi  | 一键刷入Magisk  | 可以直接下载并刷入Magisk框架 |4 | [下载](https://box.xxwhite.com/AutumnBox/AutoMagisk.dll)  |
+| MonoLogueChi  | [一键去除Wi-Fi叹号和叉号](https://github.com/MonoLogueChi/autumnbox-tag-captiveportal) | 可以一键去除Wi-Fi叉号和叹号，版本0.0.01  | 4 |[下载](https://box.xxwhite.com/AutumnBox/CaptivePortal.dll)  |
