@@ -1,3 +1,7 @@
+# 此页面已过期
+## [请前往新页面](http://www.atmb.top/extension/)
+<br><br><br>
+
 # 欢迎来到AutumnBox拓展下载中心
 在这里,您可以下载您想要的拓展!做你想做的事!   
 如果无法运行,请[下载最新版AutumnBox!](http://atmb.top)   
