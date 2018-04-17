@@ -87,7 +87,7 @@ public static void SDesotry(ScriptDestoryArgs args){
 ```
 ## 注意事项
 * 无法使用C#7及以上版本语法(CSScript的锅)
-* Script*Args都实现了IScriptArgs接口,都有Context和Self属性
+* Script*Args都实现了IScriptArgs接口,都有Context Context{get;}和IExtensionScript Self{get;}属性
 ## 示例: 一键重载所有拓展脚本
 ```C#
 using AutumnBox.OpenFramework.Script;
