@@ -7,6 +7,7 @@ using AutumnBox.OpenFramework.Open;
 using AutumnBox.OpenFramework.Script;
 /*必须编写Main方法,参数必须为ScriptArgs
 * 否则此脚本将无效
+* 请在此方法内完成一切操作,一旦方法结束,则视为脚本执行完毕
 */
 public static void Main(ScriptArgs args)
 {
