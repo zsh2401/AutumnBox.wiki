@@ -5,6 +5,9 @@
 //Test.cs
 using AutumnBox.OpenFramework.Open;
 using AutumnBox.OpenFramework.Script;
+/*必须编写Main方法,参数必须为ScriptArgs
+* 否则此脚本将无效
+*/
 public static void Main(ScriptArgs args)
 {
     OpenApi.Gui.ShowMessageBox(args.Context,"Hello!","Hello world!");
