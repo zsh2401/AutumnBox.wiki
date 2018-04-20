@@ -37,8 +37,8 @@ public static string __Auth(){
 ```C#
 /*编写此方法,返回的值将会作为脚本版本
  *默认为1.0.0.0*/
-public static string __Version(){
-    return new Version(0.0.0.0);
+public static Version __Version(){
+    return new Version(1.0.0.0);
 }
 ```
 ```C#
