@@ -57,7 +57,7 @@ public static string __ContactInfo(){
 /*需要引用AutumnBox.Basic.Device
  *表明此脚本运行所需设备状态
  *如下表示此脚本需要开机或Fastboot时才可运行*/
-public static DeviceState__ReqState(){
+public static DeviceState __ReqState(){
     return DeviceState.Poweron | DeviceState.Fastboot;
 }
 ```
