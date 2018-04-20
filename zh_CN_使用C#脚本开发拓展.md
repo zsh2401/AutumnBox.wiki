@@ -24,23 +24,21 @@ public static void Main(ScriptArgs args)
  *不编写默认为文件名
  */
 public static string __Name(){
-    return "测试脚本"
+    return "测试脚本";
 }
 ```
 ```C#
 /*编写此方法,返回的值将会作为脚本名
  *默认为文件名*/
-public static string __Auth()
-{
-    return "zsh2401"
+public static string __Auth(){
+    return "zsh2401";
 }
 ```
 ```C#
 /*编写此方法,返回的值将会作为脚本版本
  *默认为1.0.0.0*/
-public static string __Version()
-{
-    return "zsh2401"
+public static string __Version(){
+    return new Version(0.0.0.0);
 }
 ```
 ```C#
