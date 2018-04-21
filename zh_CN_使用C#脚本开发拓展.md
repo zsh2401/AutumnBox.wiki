@@ -95,22 +95,18 @@ public static void SDesotry(ScriptDestoryArgs args){
 ```C#
 using AutumnBox.OpenFramework.Script;
 using AutumnBox.OpenFramework.Open;
-public static bool InitAndCheck(ScriptInitArgs args){
-    OpenApi.Log.Debug(args.Context,"Init and Check!");
-    return true;
-}
 public static void Main(ScriptArgs args){
-    ScriptBase.ReloadAll(args.Context);
+    ExtsManager.ReloadAllScripts(args.Context);
     OpenApi.Gui.RefreshExtensionList(args.Context);
 }
 public static string __Name(){
     return "一键重载所有脚本";
 }
 public static string __Auth(){
-    return "zsh2401";
+    return "zsh2401@163.com";
 }
 public static string __Desc(){
-    return "这个脚本可以重载所有的脚本";
+    return "Hehe";
 }
 public static Version __Version(){
     return new Version(2,4,0,1);
