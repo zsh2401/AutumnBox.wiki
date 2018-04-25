@@ -1,4 +1,3 @@
-# 感谢您选择AutumnBox~
 ![](http://www.atmb.top/images/readmeheader.png)
 ## 导航
 ### [AutumnBox官网](http://atmb.top)
