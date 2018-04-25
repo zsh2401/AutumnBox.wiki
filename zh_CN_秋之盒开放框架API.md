@@ -21,10 +21,10 @@
    <a href="#a5_1">5.1 获取Context所属的临时目录</a>   
    <a href="#a5_2">5.2 清理临时目录</a>
 ## <a href="#a6">6、内嵌资源提取器</a>
-   <a href="#a6_0">6.0 将资源内嵌在DLL中</a>
-   <a href="#a6_1">6.1 实例化</a>
-   <a href="#a6_2">6.2 提取文件到临时目录</a>
-   <a href="#a6_3">6.3 提取文件到指定目录</a>
+   <a href="#a6_0">6.0 将资源内嵌在DLL中</a>   
+   <a href="#a6_1">6.1 实例化</a>   
+   <a href="#a6_2">6.2 提取文件到临时目录</a>   
+   <a href="#a6_3">6.3 提取文件到指定目录</a>   
 ## <a href="#a7">7、拓展模块管理器</a>
 ## <a href="#a8">8、兼容性处理</a>
 ## <a href="#a9">9、封装的OS API</a>
@@ -182,6 +182,51 @@ extractor.Extract("Files.x.txt","D:\FilesLocal\w.txt");
 在此静态类中,你可以简单的进行一些拓展模块/脚本的操作
 
 ## <a id="a8" name="a8"/>8、兼容性处理
-待编辑
+某一天,小红基于SDKV5开发了一个拓展模块.为了便捷,其中用到了SDKV5才有的新API,小红编译并发布了这个拓展模块 后来,小明使用着基于SDKV4版本的秋之盒下载了这个模块,他点击了运行,哦,不!这个模块报错了!日志显示模块抛出了MissingMethodException 毕竟SDKV4中并没有SDKV5的特性...
+怎么办呢? 在安卓中,我们可以通过以下方式解决
+
+//如果当前运行时SDK版本为安卓4.4及以上
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+//Do something
+}  
+但经过我的测试,C#中似乎无法使用这样的代码
+假设Fuck.Test()是SDKV5中加入的函数,开发者使用,编译并进行了发布
+
+public void Fuck(){
+   Console.WriteLine("Fuck");
+   if(BuildInfo.SDK_VERSION >5)
+    {
+        Fuck.Test();
+    }
+}
+但如果用户的秋之盒版本仅支持SDKV4,那么整个函数都无法运行
+因为.NET似乎会在执行前检测方法的字节码内是否有不存在的函数,如果有则抛出MissingMethodException,而不会像安卓中那样,如果不执行该行代码就不会抛出异常
+所以当上述代码被调用时,会直接抛出异常,也就是说,连Console.WriteLine("Fuck");也不会被执行,这将导致严重的兼容性问题 为此,我加入了新的API(此API仅在SDKV6有)
+
+public override void OnStartCommand(StartArgs args){
+    Log("Ok");
+    if(Comp.SdkVersion >= 5)
+    {
+       Comp.RunMaybeMissingMethod(()=>
+       {
+           Test.Fuck();
+       })
+    }
+    Log("Fuck");
+}
+当以上代码在SDKV5及以上版本中执行时,将会调用Test.Fuck()
+在SDKV5以下版本时也不会抛出异常,但不可能调用Test.Fuck()
 ## <a id="a9" name="a9"/>9、封装的OS API
-待编辑
+(OS API源代码)[https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.OpenFramework/Open/OS.cs]
+### <a id="a9_1" name="a9_1"/>9.1 安装驱动
+在部分操作系统中,此API需要管理员权限,你可以尝试
+```C#
+OpenApi.GUI.
+```
+```C#
+OS.InstallDriver(this,"驱动inf路径");
+```
+### <a id="a9_2" name="a9_1"/>9.2 判断是否是WIN10系统
+```C#
+bool isWin10 = OS.IsWindows10;
+```
