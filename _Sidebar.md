@@ -5,6 +5,7 @@
     * [[拓展模块|zh_CN_关于拓展模块]]
     * [[无法启动程序|zh_CN_无法启动程序]]
 * [[开发文档|zh_CN_AutumnBox开发文档]]
+    * [[使用C#脚本开发拓展|zh_CN_使用C#脚本开发拓展]]
     * [[开放框架API|zh_CN_秋之盒开放框架API]]
     * [[AutumnBox.Basic入门|zh_CN_Basic入门]]
     * [[FunctionFlow|zh_CN_FunctionFlow入门]]
