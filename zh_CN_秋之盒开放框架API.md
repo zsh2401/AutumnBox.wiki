@@ -183,7 +183,8 @@ extractor.ExtractToTmp("Files.x.txt","FilesLocal\w.txt");
 extractor.Extract("Files.x.txt","D:\FilesLocal\w.txt");
 ```
 ## <a id="a7" name="a7"/>7、拓展模块管理器
-[ExtsManager源代码](https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.OpenFramework/Open/ExtsManager.cs)
+请自行阅读源代码注释,我觉得这里的API很简单易懂(懒得写文档了)
+[ExtsManager源代码](https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.OpenFramework/Open/ExtsManager.cs)   
 在此静态类中,你可以简单的进行一些拓展模块/脚本的操作
 
 ## <a id="a8" name="a8"/>8、兼容性处理
