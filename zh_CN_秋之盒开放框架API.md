@@ -226,7 +226,7 @@ public override void OnStartCommand(StartArgs args){
 在SDKV5以下版本时也不会抛出异常,但不可能调用Test.Fuck()   
 
 ## <a id="a9" name="a9"/>9、封装的OS API
-(OS API源代码)[https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.OpenFramework/Open/OS.cs]
+[OS API源代码](https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.OpenFramework/Open/OS.cs)
 ### <a id="a9_1" name="a9_1"/>9.1 安装驱动
 在部分操作系统中,此API需要管理员权限,你可以活学活用之前的以管理员模式重启程序的API
 ```C#
