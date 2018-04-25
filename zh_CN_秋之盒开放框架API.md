@@ -11,6 +11,7 @@
 
 ## 2.`A.O.Open`开放API文档
 ### 2.1 秋之盒界面接口
+更详细请直接阅读[IGuiApi接口定义](https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.OpenFramework/Open/IGuiApi.cs)
 ```C#
 /// <summary>
 /// GUI接口
