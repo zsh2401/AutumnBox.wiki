@@ -18,7 +18,13 @@
    <a href="#a3_12">3.12 判断当前程序是否以管理员模式运行</a>   
 ## <a href="#a4">4、调试</a>
 ## <a href="#a5">5、临时文件</a>
+   <a href="#a5_1">5.1 获取Context所属的临时目录</a>   
+   <a href="#a5_2">5.2 清理临时目录</a>
 ## <a href="#a6">6、内嵌资源提取器</a>
+   <a href="#a6_0">6.0 将资源内嵌在DLL中</a>
+   <a href="#a6_1">6.1 实例化</a>
+   <a href="#a6_2">6.2 提取文件到临时目录</a>
+   <a href="#a6_3">6.3 提取文件到指定目录</a>
 ## <a href="#a7">7、拓展模块管理器</a>
 ## <a href="#a8">8、兼容性处理</a>
 ## <a href="#a9">9、封装的OS API</a>
@@ -124,13 +130,57 @@ var bl = O.G.IsRunAsAdmin(this);
 //bl 如果为true,则说明当前程序正在以管理员模式运行
 ```
 ## <a id="a4" name="a4"/>4、调试API
-待编辑
+更多调试接口请看[ILogApi接口定义](https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.OpenFramework/Open/ILogApi.cs)
+```C#
+OpenApi.Log.Info(this,"message");
+```
 ## <a id="a5" name="a5"/>5、临时文件
-待编辑
+[源代码](https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.OpenFramework/Open/Space.cs)
+在某些情况下,可能需要将文件先存放在硬盘上然后再进行操作   
+为了防止开发者将临时文件乱放导致文件目录混乱,因此我提供了统一的临时目录API   
+`AutumnBox.OpenFramework.Open.Space`静态类中提供了一些静态方法
+### <a id="a5_1" name="a5_1"/>5.1 获取Context所属的临时目录
+为Context分配一个临时目录,并返回其完整路径
+```C#
+string GetTmpDir(this);
+```
+### <a id="a5_2" name="a5_2"/>5.1 清理临时目录
+```C#
+void ClearTmpDir(this);
+```
+* 注意:秋之盒不会主动清理临时目录,请开发者自行根据需求控制
 ## <a id="a6" name="a6"/>6、内嵌资源提取器
-待编辑
+当你的拓展需要将文件放在硬盘上时,你有两个解决方案:   
+* 从网络下载到指定位置
+* 将资源预先嵌入到DLL中,需要使用时就释放出来
+
+而`AutumnBox.OpenFramework.Open.Extractor`正是为第二个方案所生
+[Extractor源代码](https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.OpenFramework/Open/Extractor.cs)
+### <a id="a6_0" name="a6_0"/>6.0 将资源内嵌在DLL中
+很简单,你他喵直接把文件扔到项目里,然后再属性中将其改为嵌入的资源即可
+### <a id="a6_1" name="a6_1"/>6.1 实例化
+此API是一个对象,因此你需要进行实例化
+```C#
+//此处传入的Context ctx一定要是嵌入资源所在的程序集的对象
+var extractor = new Extracor(ctx);
+```
+### <a id="a6_2" name="a6_2"/>6.2 提取文件到临时目录
+第一个参数为内嵌资源的位置,下面的例子里,我在项目的Files文件夹下放了x.txt文件   
+打算提取到临时目录的FilesLocal/x.txt位置
+```C#
+//内嵌资源的位置不是用斜杠分隔的,而是想代码那样用.进行分隔,同时.仍然有作为拓展名分隔的功能
+extractor.ExtractToTmp("Files.x.txt","FilesLocal\w.txt");
+//上一条代码执行完成后,在context所属的临时目录下会有FilesLocal文件夹,里面有w.txt
+```
+### <a id="a6_3" name="a6_3"/>6.3 提取文件到指定目录
+与上个方法用法相同,只不过路径将由你自由指定
+```C#
+extractor.Extract("Files.x.txt","D:\FilesLocal\w.txt");
+```
 ## <a id="a7" name="a7"/>7、拓展模块管理器
-待编辑
+[ExtsManager源代码](https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.OpenFramework/Open/ExtsManager.cs)
+在此静态类中,你可以简单的进行一些拓展模块/脚本的操作
+
 ## <a id="a8" name="a8"/>8、兼容性处理
 待编辑
 ## <a id="a9" name="a9"/>9、封装的OS API
