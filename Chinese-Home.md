@@ -1,4 +1,5 @@
 # 感谢您选择AutumnBox~
+![](http://www.atmb.top/images/readmeheader.png)
 ## 导航
 ### [AutumnBox官网](http://atmb.top)
 ### [下载拓展](https://github.com/zsh2401/AutumnBox/wiki/zh_CN_%E4%B8%8B%E8%BD%BD%E6%8B%93%E5%B1%95)
