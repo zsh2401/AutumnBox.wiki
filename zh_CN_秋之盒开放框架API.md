@@ -9,98 +9,95 @@
 | `A.O.Open` | 提供给拓展的所有API都在此处 | `OpenApi.Log`,`OpenApi.Gui` |
 | `A.O.Script` | 秋之盒脚本拓展相关的借口和管理类 | `ABEScript` |
 
-## 2.`A.O.Open`开放API文档
-### 2.1 秋之盒界面接口
-更详细请直接阅读[IGuiApi接口定义](https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.OpenFramework/Open/IGuiApi.cs)
+## 2.Context上下文
+开放框架的所有API都需要传入`Context`作为首个参数,这个参数的主要作用在于验证API调用者身份
+不过,所有秋之盒标准拓展都继承自`Context`抽象类,也就是说,你可以传this进去   
+示例:    
 ```C#
-/// <summary>
-/// GUI接口
-/// </summary>
-public interface IGuiApi
-{
-    /// <summary>
-    /// 显示一个选择窗口.并等待用户返回结果
-    /// </summary>
-    /// <param name="context"></param>
-    /// <param name="title">标题</param>
-    /// <param name="msg">内容</param>
-    /// <param name="btnLeft">左按钮文本,默认取消</param>
-    /// <param name="btnRight">右按钮文本,默认确定</param>
-    /// <returns></returns>
-    bool? ShowChoiceBox(Context context, string title, string msg, string btnLeft = null, string btnRight = null);
-    /// <summary>
-    /// 显示消息窗口
-    /// </summary>
-    /// <param name="context"></param>
-    /// <param name="title">标题,建议使用模块名称</param>
-    /// <param name="msg">信息</param>
-    void ShowMessageBox(Context context, string title, string msg);
-    /// <summary>
-    /// 显示加载窗口
-    /// </summary>
-    /// <param name="context"></param>
-    /// <param name="completable">可被主动停止或可得知停止的类</param>
-    void ShowLoadingWindow(Context context, ICompletable completable);
-    /// <summary>
-    /// 在UI线程运行方法
-    /// </summary>
-    /// <param name="context"></param>
-    /// <param name="act"></param>
-    void RunOnUIThread(Context context, Action act);
-    /// <summary>
-    /// 获取主窗口
-    /// </summary>
-    /// <param name="context"></param>
-    /// <returns></returns>
-    Window GetMainWindow(Context context);
-    /// <summary>   
-    /// 获取公共资源
-    /// </summary>
-    /// <param name="context"></param>
-    /// <param name="key"></param>
-    /// <returns></returns>
-    object GetPublicResouce(Context context, string key);
-    /// <summary>
-    /// 获取公共资源
-    /// </summary>
-    /// <typeparam name="TReturn"></typeparam>
-    /// <param name="context"></param>
-    /// <param name="key"></param>
-    /// <returns></returns>
-    TReturn GetPublicResouce<TReturn>(Context context, string key) where TReturn : class;
-    /// <summary>
-    /// 获取界面语言代码 类似zh-CN
-    /// </summary>
-    /// <returns>语言代码</returns>
-    string CurrentLanguageCode { get; }
-    /// <summary>
-    /// 显示调试窗口
-    /// </summary>
-    /// <param name="ctx"></param>
-    void ShowDebugWindow(Context ctx);
-    /// <summary>
-    /// 重启AutumnBox
-    /// </summary>
-    /// <param name="ctx"></param>
-    void RestartApp(Context ctx);
-    /// <summary>
-    /// 以管理员重启秋之盒
-    /// </summary>
-    /// <param name="ctx"></param>
-    void RestartAppAsAdmin(Context ctx);
-    /// <summary>
-    /// 关闭AutumnBox
-    /// </summary>
-    /// <param name="ctx"></param>
-    void ShutdownApp(Context ctx);
-    /// <summary>
-    /// 刷新拓展列表
-    /// </summary>
-    /// <param name="ctx"></param>
-    void RefreshExtensionList(Context ctx);
-    /// <summary>
-    /// 当前是否以管理员权限运行
-    /// </summary>
-    bool IsRunAsAdmin { get; }
-}
+//获取秋之盒主窗口,调用者是本模块
+OpenApi.Gui.GetMainWindow(this);
+```
+## 3.界面接口
+其实我更建议去阅读[IGuiApi接口定义](https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.OpenFramework/Open/IGuiApi.cs)
+以下所有静态函数均位于`A.O.Open.OpenApi.Gui`下
+以下用`O.G`代称`OpenApi.Gui`
+### 3.1 选择窗口
+显示一个选择窗口
+调用此API将堵塞至用户做出选择
+```C#
+var result = O.G.ShowChoiceBox(this,"标题","内容","左按钮文本(可选,默认取消)","右按钮文本(可选,默认确定)");
+```
+### 3.2 消息窗口
+这个很好理解吧?
+调用此API将堵塞至用户关闭消息窗口
+``` C#
+O.G.ShowMessageBox(this,"标题","内容");
+```
+### 3.3 加载窗口
+住:此处的`ICompletable`参数请自行阅读`AutumnBox.Basic.FlowFramework`源代码
+```C#
+O.G.ShowLoadingBox(this,可完成的对象);
+```
+### 3.4 在界面线程运行代码
+拓展模块运行在非界面线程中,也就是说,在进行与界面相关操作时,会因线程不安全抛出异常,因此可以使用此API来实现在UI线程运行代码
+```C#
+O.G.RunOnUIThread(this,()=>{
+    new Window().Show();
+});
+```
+另外,你也可以使用标准拓展模块的保护方法,这样就无需传入Context   
+(其内部仍然是调用上面的API,只不过会自动传入this作为Context)
+```C#
+RunOnUIThread(()=>{
+    new Window().Show();
+});
+```
+### 3.5 获取秋之盒主界面窗口
+```C#
+var window = O.G.GetMainWindow(this);
+```
+### 3.6 获取秋之盒公共资源
+此处获取的"公共资源"也就是秋之盒的资源词典中的资源    
+语言资源键值可查看[中文语言资源](https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.GUI/I18N/Langs/zh-CN.xaml)
+```C#
+var appName = (string)O.G.GetPublicResouce(this,"AppName");
+//appName: 秋之盒
+```
+如果你不想进行丑陋的显示转换,也可以使用同名的泛型方法
+```C#
+var appName = O.G.GetPublicResource<string>(this,"AppName");
+```
+### 3.7 获取主界面语言代码
+```C#
+var strCode = O.G.CurrentLanguageCode;
+//中文环境下,strCode为zh-CN
+//其它环境可自行搜索语言地区代码
+```
+### 3.8 显示调试窗口
+```C#
+O.G.ShowDebugWindow(this);
+```
+### 3.9 重启秋之盒
+调用此函数,将会询问用户是否同意,如果用户不同意,则抛出`UserDeniedException`
+```C#
+O.G.RestartApp(this);
+```
+另外,你还可以尝试以管理员模式重启秋之盒
+```C#
+O.G.RestartAppAsAdmin(this);
+```
+### 3.10 关闭APP
+同样的,会询问用户,用户不同意就抛出异常
+```C#
+O.G.ShutdownApp(this);
+```
+### 3.11 刷新拓展模块列表
+此API效果不用我说了
+```C#
+O.G.RefreshExtensionList(this);
+```
+### 3.12 判断当前程序是否以管理员模式运行
+```C#
+var bl = O.G.IsRunAsAdmin(this);
+//bl 如果为true,则说明当前程序正在以管理员模式运行
 ```
