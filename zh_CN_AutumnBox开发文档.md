@@ -5,6 +5,7 @@
 ## <a href="#a2">2、基础-所有模块的父类AutumnBoxExtension</a> 
    <a href="#a2_1">2.1 重写属性,声明信息</a>   
    <a href="#a2_2">2.2 重写方法,完善逻辑</a>    
+## <a href="#a3">3、更多的探索</a> 
 ***
 # <a id="a0" name="a0" />0、前言
 阅读本文档并开发AutumnBox拓展,你需要的前置知识(**门槛**)
@@ -98,5 +99,6 @@ void OnFinished();
 void OnDestory(DestoryArgs args);
 ```
 ***
+# <a id="a3" name="a3" />3、更多的探索
 什么?就没了?   
 怎么可能!看看右边的Sidebar,还有一堆东西等着你呢!!!!
