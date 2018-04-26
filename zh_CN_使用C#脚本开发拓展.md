@@ -1,6 +1,6 @@
 # 是的,你没听错,就是C#的脚本
 此技术的实现基于[CSScript](https://github.com/oleg-shilo/cs-script)   
-* 本文档只是教你怎么构建一个脚本,调用秋之盒API请看AutumnBox开发文档
+* 本文档只是教你怎么构建一个脚本,调用秋之盒API请看其它文档
 ## HelloWorld
 ```C#
 //Test.cs
