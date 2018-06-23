@@ -3,9 +3,4 @@
 
 ## [中文](https://github.com/zsh2401/AutumnBox/wiki/Chinese-Home)
 ## [English](https://github.com/zsh2401/AutumnBox/wiki/English-Home)
-
-<div>
-<frame src="//player.bilibili.com/player.html?aid=2345583&cid=3662647&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true">
-</frame>
-</div>
  
