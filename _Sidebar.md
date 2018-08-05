@@ -8,6 +8,7 @@
     * [[Hello AutumnBox!|zh_CN_HelloAutumnBox]]
     * [[拓展的信息标记-特性|zh_CN_ExtensionAttributes]]
     * [[拓展生命周期|zh_CN_ExtensionLifeCycle]]
+    * [[开放框架API|zh_CN_OpenApi]]
     * [[AutumnBox.Basic入门|zh_CN_Basic入门]]
     * [[FunctionFlow|zh_CN_FunctionFlow入门]]
    
