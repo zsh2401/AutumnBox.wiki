@@ -1,1 +1,1 @@
-(请查看接口注释)[https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.OpenFramework/Open/ILogger.cs]
+(https://github.com/zsh2401/AutumnBox/blob/master/AutumnBox.OpenFramework/Open/ILogger.cs)[查看接口注释]
