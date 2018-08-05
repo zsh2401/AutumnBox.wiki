@@ -6,7 +6,7 @@
     * [[无法启动程序|zh_CN_无法启动程序]]
 * [[开发文档|zh_CN_AutumnBox开发文档]]
     * [[Hello AutumnBox!|zh_CN_HelloAutumnBox]]
-    * [拓展的信息标记-特性|zh_CN_ExtensionAttribute]]
+    * [[拓展的信息标记-特性|zh_CN_ExtensionAttribute]]
     * [[拓展生命周期|zh_CN_ExtensionLifeCycle]]
     * [[AutumnBox.Basic入门|zh_CN_Basic入门]]
     * [[FunctionFlow|zh_CN_FunctionFlow入门]]
