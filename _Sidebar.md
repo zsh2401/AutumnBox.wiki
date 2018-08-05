@@ -13,7 +13,7 @@
     * [[开放框架API|zh_CN_OpenApi]]
         * [[日志|zh_CN_OpenApi_Logger]]
         * [[秋之盒主程序|zh_CN_OpenApi_App]]
-        * [[临时目录|zh_CN_OpenApi_Emb]]
+        * [[临时目录|zh_CN_OpenApi_Tmp]]
         * [[内嵌资源管理器|zh_CN_OpenApi_Emb]]
         * [[兼容性处理|zh_CN_OpenApi_Comp]]
         * [[操作系统|zh_CN_OpenApi_OS]]
