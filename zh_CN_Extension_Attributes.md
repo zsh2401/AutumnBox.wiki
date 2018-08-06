@@ -56,3 +56,20 @@ public class ExampleExt : AutumnBoxExtension{
 ...
 }
 ```
+### `ExtMinApi`
+指定拓展模块运行所需的最低秋之盒API版本
+```C#
+//假设运行环境的API是7,那么该模块将不会被显示与调用
+[ExtMinApi(8)]
+public class ExampleExt : AutumnBoxExtension{
+...
+}
+```
+### `ExtTargetApi`
+指定拓展模块开发时的目标API,请填写你所用SDK的大版本号    
+如果运行环境低于目标API,可能导致一些严重的崩溃,请做[兼容处理](https://github.com/zsh2401/AutumnBox/wiki/zh_CN_OpenApi_Comp)
+```C#
+[ExtTargetApi(8)]
+public class ExampleExt : AutumnBoxExtension{
+...
+}
