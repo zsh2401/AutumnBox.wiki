@@ -5,7 +5,7 @@
     * [[拓展模块|zh_CN_关于拓展模块]]
     * [[无法启动程序|zh_CN_无法启动程序]]
 * [[开发文档|zh_CN_AutumnBox开发文档]]
-    * [[安装SDK|zh_CN_Extension_install]]
+    * [[安装SDK与创建工程|zh_CN_Extension_Begin]]
     * [[开发秋之盒标准拓展|zh_CN_Extension]]
         * [[Hello AutumnBox!|zh_CN_Extension_HelloAutumnBox]]
         * [[拓展的信息标记-特性|zh_CN_Extension_Attributes]]
