@@ -3,7 +3,7 @@
 # 秋之盒拓展模块中特性的作用?
 用于标明拓展模块的 ***信息和运行所需环境***
 # 认知
-### `ExtNameAttribute`
+### `ExtName`
 显然,这个特性是被用来标记拓展模块名称的
 ```C#
 //秋之盒将认为该拓展模块的中文名为:示例模块
@@ -73,3 +73,31 @@ public class ExampleExt : AutumnBoxExtension{
 public class ExampleExt : AutumnBoxExtension{
 ...
 }
+### `ExtIcon`
+设置图标,必须是程序集内嵌资源(将图片文件拖到程序集内,属性设置为嵌入的资源)   
+图片尽量不要超过64*64
+```C#
+//图片资源的路径
+//如果在文件夹内,如Image文件夹,则设置为Image.icon.png(用点而不是文件夹分隔符)
+[ExtIcon("icon.png")]
+public class ExampleExt : AutumnBoxExtension{
+...
+}
+***
+# 多语言化
+特性中的内容是固定的,但如果我开发的拓展需要支持别的语言呢?    
+秋之盒开放框架早就考虑到了这个问题
+`ExtName` `ExtDesc` `ExtAuth`均可进行多次标记并且设定相应语言
+***一定要设置默认值!!!否则遇到未声明的语言时,将会崩溃***
+示例
+```
+//默认
+[ExtName("张哥")]
+//英语语环境下显示zsh2401
+[ExtName("zsh2401",Lang="en-us")]
+//日语环境下显示张の哥
+[ExtName("张の哥",Lang="jp-jp")]
+public class LangExt: AutumnBoxExtension{
+...
+}
+```
