@@ -91,7 +91,7 @@ public class ExampleExt : AutumnBoxExtension{
 `ExtName` `ExtDesc` `ExtAuth`均可进行多次标记并且设定相应语言
 ***一定要设置默认值!!!否则遇到未声明的语言时,将会崩溃***
 示例
-```
+```C#
 //默认
 [ExtName("张哥")]
 //英语语环境下显示zsh2401
