@@ -83,6 +83,7 @@ public class ExampleExt : AutumnBoxExtension{
 public class ExampleExt : AutumnBoxExtension{
 ...
 }
+```
 ***
 # 多语言化
 特性中的内容是固定的,但如果我开发的拓展需要支持别的语言呢?    
