@@ -1,6 +1,6 @@
 ![](http://www.atmb.top/images/readmeheader.png)
-# AutumnBox OpenFx开发文档前言
-### 本文档按照秋之盒APIV8(v8.7)编写
+# OpenFx开发文档前言
+# 本文档按照秋之盒APIV8(v8.7)编写
 阅读本文档并开发AutumnBox拓展,你需要的前置知识(**门槛**)
 * 熟练的C#开发能力(如果你是C#新手,也不要放弃,在探索中不断前进更能让你变得强大)
 * 秋之盒的一切基于ADB,有必要了解如何使用ADB([点击查看adb中文说明书](https://github.com/mzlogin/awesome-adb))
