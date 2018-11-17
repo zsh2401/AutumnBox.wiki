@@ -1,6 +1,6 @@
 程序世界的一切开始,都是Hello world.   
 当你[[安装SDK与创建工程|zh_CN_OpenFx_InstallSdkAndCreateProj]]后，便可开始最基础的编写啦！
-0.新建一个类
+0. 新建一个类
 ```C#
 //该特性定义了该拓展的名字
 [ExtName("Hello world!")]
@@ -22,6 +22,6 @@ public class HelloExt : AutumnBoxExtension{
     }
 }
 ```
-1.生成此程序集
-2.将生成后的DLL放入拓展模块文件夹
-3.可以尝试了！
+1. 生成此程序集
+2. 将生成后的DLL放入拓展模块文件夹
+3. 可以尝试了！
