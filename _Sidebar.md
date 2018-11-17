@@ -5,6 +5,7 @@
     * [[拓展模块|zh_CN_关于拓展模块]]
     * [[无法启动程序|zh_CN_无法启动程序]]
 * [[开发文档|zh_CN_AutumnBox开发文档]]
+    * [[SDK版本与秋之盒版本对应关系|zh_CN_OpenFx_Version]]
     * [[快速开始|zh_CN_OpenFx_QuicklyStart]]
     * [[安装SDK与创建工程|zh_CN_OpenFx_InstallSdkAndCreateProj]]
     * [[秋之盒标准拓展|zh_CN_OpenFx_Extension]]
