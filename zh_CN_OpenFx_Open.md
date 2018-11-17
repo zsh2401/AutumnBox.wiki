@@ -3,9 +3,11 @@
 ```C#
 [ExtName("呵呵哒")]
 public class ExampleExt:AutunBoxExtension{
-   public override int main(){
+   public override int main()
+   {
       //获取了Context父类的Logger属性,并调用其Info()方法
       Logger.Info("Fuck all!");
+      return 0;
    }
 }
 ```
