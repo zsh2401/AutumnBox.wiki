@@ -3,6 +3,7 @@
 
 秋之盒说明书已经转移到 [这里](https://www.atmb.top/help)
 
-## [中文](https://github.com/zsh2401/AutumnBox/wiki/Chinese-Home)
-## [English](https://github.com/zsh2401/AutumnBox/wiki/English-Home)
+# 本WIKI仅做秋之盒开发文档使用!
+
+[前往秋之盒开发文档](前言)
  
