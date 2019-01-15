@@ -1,6 +1,6 @@
 # 秋之盒架构设计   
 ![](https://www.atmb.top/images/documents/fx.jpg)   
-你将要学习的秋之盒拓展模块在最上面一层,而你能访问到的是框架层和Basic层
+可以看到,秋之盒拓展模块在最上面一层,而秋之盒SDK提供了其中的框架层和Basic层的程序集以供使用
 ## 框架层
 框架层程序集命名空间是`AutumnBox.OpenFramework`,在这个程序集中,提供了用于开发秋之盒拓展模块的大量工具
 
